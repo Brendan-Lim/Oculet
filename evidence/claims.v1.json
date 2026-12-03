@@ -1,0 +1,494 @@
+{
+  "application_performance": [
+    {
+      "blast_radius_median_ms": 11.993,
+      "blast_radius_samples": 24,
+      "event_to_finding_median_ms": 27.218,
+      "event_to_finding_samples": 4,
+      "graph_counts": {
+        "entities": 104,
+        "nodes": 656,
+        "relationships": 808
+      },
+      "records": 100
+    },
+    {
+      "blast_radius_median_ms": 12.027,
+      "blast_radius_samples": 24,
+      "event_to_finding_median_ms": 26.909,
+      "event_to_finding_samples": 4,
+      "graph_counts": {
+        "entities": 504,
+        "nodes": 2374,
+        "relationships": 2982
+      },
+      "records": 500
+    },
+    {
+      "blast_radius_median_ms": 17.409,
+      "blast_radius_samples": 24,
+      "event_to_finding_median_ms": 52.594,
+      "event_to_finding_samples": 4,
+      "graph_counts": {
+        "entities": 1004,
+        "nodes": 4526,
+        "relationships": 5682
+      },
+      "records": 1000
+    },
+    {
+      "blast_radius_median_ms": 12.14,
+      "blast_radius_samples": 24,
+      "event_to_finding_median_ms": 28.119,
+      "event_to_finding_samples": 4,
+      "graph_counts": {
+        "entities": 1354,
+        "nodes": 6044,
+        "relationships": 7589
+      },
+      "records": 1350
+    }
+  ],
+  "context": {
+    "A_department": {
+      "dependent_path_recall": 0.0,
+      "latency_ms": 0.10617,
+      "recall": 0.15278
+    },
+    "B_flat_shared": {
+      "dependent_path_recall": 1.0,
+      "latency_ms": 0.19633,
+      "recall": 1.0
+    },
+    "C_graph_disabled": {
+      "dependent_path_recall": 0.0,
+      "latency_ms": 1.48383,
+      "recall": 0.33333
+    },
+    "C_relate": {
+      "dependent_path_recall": 1.0,
+      "latency_ms": 8.31517,
+      "recall": 1.0
+    }
+  },
+  "frozen_parity": [
+    {
+      "browser": "Chromium",
+      "status": "PASS",
+      "variants": 11,
+      "version": "158.0.8127.37"
+    },
+    {
+      "browser": "WebKit",
+      "status": "PASS",
+      "variants": 11,
+      "version": "26.0"
+    },
+    {
+      "browser": "Firefox",
+      "status": "PASS",
+      "variants": 11,
+      "version": "146.0.1"
+    }
+  ],
+  "matched_database_comparison": {
+    "cases": [
+      {
+        "closed_bytes": 7502,
+        "density": "sparse",
+        "engine": "Relate",
+        "median_path_ms": 0.588667,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 41254912,
+        "records_seeded": 100,
+        "relationships_final": 116,
+        "relationships_seeded": 101,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 36864,
+        "density": "sparse",
+        "engine": "SQLite",
+        "median_path_ms": 0.054083,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 29933568,
+        "records_seeded": 100,
+        "relationships_final": 116,
+        "relationships_seeded": 101,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 1171456,
+        "density": "sparse",
+        "engine": "Ladybug",
+        "median_path_ms": 0.212,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 299974656,
+        "records_seeded": 100,
+        "relationships_final": 116,
+        "relationships_seeded": 101,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 98304,
+        "density": "dense",
+        "engine": "SQLite",
+        "median_path_ms": 0.976958,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 31440896,
+        "records_seeded": 100,
+        "relationships_final": 530,
+        "relationships_seeded": 515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 1171456,
+        "density": "dense",
+        "engine": "Ladybug",
+        "median_path_ms": 2.179833,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 312786944,
+        "records_seeded": 100,
+        "relationships_final": 530,
+        "relationships_seeded": 515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 13034,
+        "density": "dense",
+        "engine": "Relate",
+        "median_path_ms": 11.85375,
+        "nodes_final": 115,
+        "nodes_seeded": 100,
+        "peak_process_rss_bytes": 47071232,
+        "records_seeded": 100,
+        "relationships_final": 530,
+        "relationships_seeded": 515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2318336,
+        "density": "sparse",
+        "engine": "Ladybug",
+        "median_path_ms": 0.267167,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 306610176,
+        "records_seeded": 500,
+        "relationships_final": 516,
+        "relationships_seeded": 501,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 19577,
+        "density": "sparse",
+        "engine": "Relate",
+        "median_path_ms": 0.649334,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 44531712,
+        "records_seeded": 500,
+        "relationships_final": 516,
+        "relationships_seeded": 501,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 118784,
+        "density": "sparse",
+        "engine": "SQLite",
+        "median_path_ms": 0.05075,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 30588928,
+        "records_seeded": 500,
+        "relationships_final": 516,
+        "relationships_seeded": 501,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 55252,
+        "density": "dense",
+        "engine": "Relate",
+        "median_path_ms": 13.22175,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 54050816,
+        "records_seeded": 500,
+        "relationships_final": 2530,
+        "relationships_seeded": 2515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 331776,
+        "density": "dense",
+        "engine": "SQLite",
+        "median_path_ms": 1.069791,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 32849920,
+        "records_seeded": 500,
+        "relationships_final": 2530,
+        "relationships_seeded": 2515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2318336,
+        "density": "dense",
+        "engine": "Ladybug",
+        "median_path_ms": 2.408458,
+        "nodes_final": 515,
+        "nodes_seeded": 500,
+        "peak_process_rss_bytes": 326893568,
+        "records_seeded": 500,
+        "relationships_final": 2530,
+        "relationships_seeded": 2515,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 184320,
+        "density": "sparse",
+        "engine": "SQLite",
+        "median_path_ms": 0.051375,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 31129600,
+        "records_seeded": 1000,
+        "relationships_final": 1016,
+        "relationships_seeded": 1001,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2600960,
+        "density": "sparse",
+        "engine": "Ladybug",
+        "median_path_ms": 0.3405,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 311787520,
+        "records_seeded": 1000,
+        "relationships_final": 1016,
+        "relationships_seeded": 1001,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 34583,
+        "density": "sparse",
+        "engine": "Relate",
+        "median_path_ms": 0.6295,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 47939584,
+        "records_seeded": 1000,
+        "relationships_final": 1016,
+        "relationships_seeded": 1001,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2666496,
+        "density": "dense",
+        "engine": "Ladybug",
+        "median_path_ms": 2.474375,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 345735168,
+        "records_seeded": 1000,
+        "relationships_final": 5030,
+        "relationships_seeded": 5015,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 115583,
+        "density": "dense",
+        "engine": "Relate",
+        "median_path_ms": 13.558833,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 62504960,
+        "records_seeded": 1000,
+        "relationships_final": 5030,
+        "relationships_seeded": 5015,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 622592,
+        "density": "dense",
+        "engine": "SQLite",
+        "median_path_ms": 1.080417,
+        "nodes_final": 1015,
+        "nodes_seeded": 1000,
+        "peak_process_rss_bytes": 35618816,
+        "records_seeded": 1000,
+        "relationships_final": 5030,
+        "relationships_seeded": 5015,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 47873,
+        "density": "sparse",
+        "engine": "Relate",
+        "median_path_ms": 0.625542,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 50380800,
+        "records_seeded": 1350,
+        "relationships_final": 1366,
+        "relationships_seeded": 1351,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 233472,
+        "density": "sparse",
+        "engine": "SQLite",
+        "median_path_ms": 0.055791,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 31588352,
+        "records_seeded": 1350,
+        "relationships_final": 1366,
+        "relationships_seeded": 1351,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2641920,
+        "density": "sparse",
+        "engine": "Ladybug",
+        "median_path_ms": 0.39525,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 315064320,
+        "records_seeded": 1350,
+        "relationships_final": 1366,
+        "relationships_seeded": 1351,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 823296,
+        "density": "dense",
+        "engine": "SQLite",
+        "median_path_ms": 1.139625,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 36831232,
+        "records_seeded": 1350,
+        "relationships_final": 6780,
+        "relationships_seeded": 6765,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 2772992,
+        "density": "dense",
+        "engine": "Ladybug",
+        "median_path_ms": 2.553,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 361037824,
+        "records_seeded": 1350,
+        "relationships_final": 6780,
+        "relationships_seeded": 6765,
+        "verified_paths": true
+      },
+      {
+        "closed_bytes": 156748,
+        "density": "dense",
+        "engine": "Relate",
+        "median_path_ms": 14.083417,
+        "nodes_final": 1365,
+        "nodes_seeded": 1350,
+        "peak_process_rss_bytes": 70565888,
+        "records_seeded": 1350,
+        "relationships_final": 6780,
+        "relationships_seeded": 6765,
+        "verified_paths": true
+      }
+    ],
+    "data": "synthetic",
+    "fixtures": [
+      {
+        "business_entities": 100,
+        "density": "sparse",
+        "exact_path_count": 52,
+        "paths_sha256": "4297ff4bda26f512a8b0b0f6a082ced401e2965f644eed81a79dc5f13232118e",
+        "workload_sha256": "99c456648f542e94348db2caef1b3b07c509594fb1f928ecc1f57c4438939014"
+      },
+      {
+        "business_entities": 100,
+        "density": "dense",
+        "exact_path_count": 962,
+        "paths_sha256": "972169154be24c7af87723088d588dbb29ac0c843eb48246674fb89706c03be2",
+        "workload_sha256": "f937daf2662846b12f883e3a0cf5e98b534027ecee6698e1ddb239bbc35fbd4b"
+      },
+      {
+        "business_entities": 500,
+        "density": "sparse",
+        "exact_path_count": 52,
+        "paths_sha256": "4297ff4bda26f512a8b0b0f6a082ced401e2965f644eed81a79dc5f13232118e",
+        "workload_sha256": "f6fb6a2a5b4f4ebb6e1c7b0248b5b4570a1c8aa55808ffa1a8dbe12afa598805"
+      },
+      {
+        "business_entities": 500,
+        "density": "dense",
+        "exact_path_count": 1078,
+        "paths_sha256": "1ece6b1ee22ebb25332173c2ce61a70b2fca6fc79044f1f716e1913a7038be23",
+        "workload_sha256": "4588c7b1aa2c5212c5c9f545692deaf3d5808d901009e17bc3b1158e6f1bda57"
+      },
+      {
+        "business_entities": 1000,
+        "density": "sparse",
+        "exact_path_count": 52,
+        "paths_sha256": "4297ff4bda26f512a8b0b0f6a082ced401e2965f644eed81a79dc5f13232118e",
+        "workload_sha256": "d66dad2eb2a95cbce74e69ab830439ebee16859e64c4e49eb0de3aa3c371bdd2"
+      },
+      {
+        "business_entities": 1000,
+        "density": "dense",
+        "exact_path_count": 1110,
+        "paths_sha256": "3b7830b4622c9d2c5953746d5f3d6ce26043e2bbb3597f09113454f677054b12",
+        "workload_sha256": "2833220117f9351d75d7487760ca2542a329634808141f42e15264b5896b0c40"
+      },
+      {
+        "business_entities": 1350,
+        "density": "sparse",
+        "exact_path_count": 52,
+        "paths_sha256": "4297ff4bda26f512a8b0b0f6a082ced401e2965f644eed81a79dc5f13232118e",
+        "workload_sha256": "c73e4227985b4271c0be104d1fd691b405f602c0b24863f15a295126608bfc16"
+      },
+      {
+        "business_entities": 1350,
+        "density": "dense",
+        "exact_path_count": 1147,
+        "paths_sha256": "7b635b4ac284c04cf527c6c156a4dff8cb1d66c60e2ec43d0e02b8a8bcbd827d",
+        "workload_sha256": "d050efc60f9667551b367aaaf317c8fd2acc149a168d95f94dcc1f9844c60297"
+      }
+    ],
+    "versions": {
+      "ladybug": "0.23.0",
+      "relate": "1.2.0",
+      "sqlite": "3.53.4"
+    }
+  },
+  "recorded_provider_tests": {
+    "github": {
+      "dispatch_count": 1,
+      "independent_readback": true,
+      "native_reopen": true,
+      "operation": "single title-only milestone update",
+      "transport": "bounded gh CLI IO wrapper"
+    },
+    "wispr": {
+      "approved_internal_scope": "onboarding commitment date",
+      "duplicate_repeat": true,
+      "internal_finding": "resolved_by_state",
+      "native_reopen": true,
+      "operation": "one exact meeting summary read and repeat",
+      "provider_write": false,
+      "scheduled_sync": false,
+      "tool": "get_meeting"
+    }
+  },
+  "schema_version": 1
+}

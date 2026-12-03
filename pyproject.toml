@@ -1,0 +1,23 @@
+[project]
+name = "watchforge"
+version = "0.1.0"
+requires-python = ">=3.12.15,<3.13"
+dependencies = [
+  "fastapi==0.165.0",
+  "pydantic==2.14.4",
+  "relate-db==1.2.0",
+  "uvicorn==0.54.0",
+  "mcp==1.30.0",
+  "httpx2==2.16.2",
+]
+
+[project.optional-dependencies]
+test = ["jsonschema==4.26.0", "pytest==9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "integration: requires the real pinned Relate engine",
+  "unit: pure in-process contract or validation test",
+]

@@ -1,0 +1,44 @@
+
+
+.oc-flow { position: absolute; inset: 0; background: var(--white); }
+.oc-flow .react-flow { background: transparent; }
+.oc-flow .react-flow__pane { cursor: grab; }
+.oc-flow .react-flow__pane.dragging { cursor: grabbing; }
+.oc-flow .react-flow__background, .oc-flow .react-flow__renderer { background-image: radial-gradient(rgba(17,17,17,.10) 1px, transparent 1.2px); background-size: 22px 22px; }
+.oc-flow .react-flow__node { cursor: pointer; border-radius: var(--r-node); }
+.oc-flow .react-flow__node:focus { outline: none; }
+.oc-flow .react-flow__node:focus-visible { outline: 3px solid var(--ultra); outline-offset: 6px; }
+.oc-flow .react-flow__node-group { cursor: default; pointer-events: none; border-radius: var(--r-island); }
+.oc-flow .react-flow__node-group.isl { position: absolute; }
+.oc-flow .react-flow__handle { opacity: 0; pointer-events: none; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; }
+.oc-flow .gn { position: relative; left: auto; top: auto; }
+.oc-flow .gn .gn-b { flex: 1; }
+.oc-flow .gn--focal { height: 84px !important; }
+.oc-flow .gn--focal .gn-t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.15; }
+.oc-flow .gn--focal .gn-b { gap: 2px; }
+.oc-flow .isl-h.is-hidden { visibility: hidden; }
+.oc-flow .react-flow__node-summary { border-radius: var(--r-island); }
+.oc-flow .react-flow__node-summary.is-filtered, .oc-flow .react-flow__node.is-filtered { opacity: .35; }
+.oc-flow .gs { position: relative; height: 100%; }
+.oc-flow .react-flow__edge-path.ge { fill: none; stroke: var(--edge-strong); stroke-width: 1.9; }
+.oc-flow .react-flow__edge-path.ge.is-hot { stroke: var(--ink); stroke-width: 2.6; }
+.oc-flow .react-flow__edge-path.ge.is-conflict { stroke: var(--conflict); stroke-width: 3; }
+.oc-flow .react-flow__edge-path.ge.is-dim { opacity: .3; stroke: var(--edge); }
+.oc-flow .react-flow__edge-path.ge--inferred { stroke-dasharray: 6 5; }
+.oc-flow .react-flow__edge-path.ge--claim { stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-width: 2; }
+.oc-flow .react-flow__edge-path.ga { stroke: var(--edge-agg); stroke-width: 2; stroke-dasharray: 6 5; }
+.oc-flow .react-flow__edge-path.ga--conf { stroke: var(--conflict); stroke-width: 2.6; stroke-dasharray: none; }
+.oc-flow .ge-lbl { font-size: calc(10.5px * var(--ik, 1)); }
+.oc-flow.is-summaries .ge-lbl { font-size: calc(12px * max(1, 0.86 / var(--z, 1))); }
+.oc-flow .trk-band { position: absolute; inset: 0; border-radius: 16px; background: color-mix(in srgb, var(--c-bg) 55%, transparent); }
+.oc-flow .trk-band .trk-n { position: absolute; left: 20px; top: 18px; font: 600 12px/1 var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink); }
+.oc-flow.is-lod .trk-band .trk-n { font-size: calc(12px * var(--ik, 1)); }
+.oc-flow .g-hud { position: absolute; z-index: 5; }
+.oc-flow .g-readout { left: 136px; }
+.oc-flow .react-flow__node.is-hidden-stage { visibility: hidden; }
+.oc-flow .react-flow__attribution { font-size: 10px; opacity: .7; background: rgba(255,255,255,.8); }
+.oc-flow .ge-trav { fill: var(--white); stroke: var(--ink); stroke-width: 2.5; }
+.oc-flow .ge-trav.is-conflict { stroke: var(--conflict); }
+.oc-flow.is-impact .isl { opacity: .55; filter: saturate(.4); }
+.oc-flow .isl .isl-h { top: 20px; bottom: auto; right: 22px; left: auto; }
+.oc-flow.is-lod .isl-h { font-size: calc(12px * var(--ik, 1)); }

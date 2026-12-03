@@ -1,0 +1,117 @@
+{
+  "export": "oculet-historical-launch",
+  "version": 1,
+  "source": {
+    "path": "Recorded cross-agent test",
+    "sha256": null
+  },
+  "allowlist": "runtime, tool, verification, graph revision, status, release report date, context readback; no session tokens, transcripts or private identifiers",
+  "tool_catalog": {
+    "runtime": "claude-code",
+    "origin": "LIVE_AGENT_EVENT",
+    "mode": "RECORDED_REPLAY",
+    "tools": [
+      "get_agent_identity",
+      "get_context",
+      "get_entity",
+      "get_impact",
+      "get_integration_status",
+      "get_receipt",
+      "record_commitment",
+      "record_decision",
+      "report_activity",
+      "report_outcome",
+      "update_milestone"
+    ]
+  },
+  "receipts": [
+    {
+      "runtime": "claude-code",
+      "tool": "update_milestone",
+      "principal_role": "agent",
+      "verification": "agent_claim",
+      "graph_revision": 4,
+      "status": "accepted",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY"
+    },
+    {
+      "runtime": "claude-code",
+      "tool": "report_activity",
+      "principal_role": "agent",
+      "verification": "agent_claim",
+      "graph_revision": 5,
+      "status": "accepted",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY"
+    },
+    {
+      "runtime": "codex",
+      "tool": "record_decision",
+      "principal_role": "agent",
+      "verification": "agent_claim",
+      "graph_revision": 6,
+      "status": "accepted",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY"
+    },
+    {
+      "runtime": "codex",
+      "tool": "report_activity",
+      "principal_role": "agent",
+      "verification": "agent_claim",
+      "graph_revision": 7,
+      "status": "accepted",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY"
+    }
+  ],
+  "automatic_observations": [
+    {
+      "runtime": "claude-code",
+      "activity": "tool.result",
+      "verification": "observed_fact",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY",
+      "principal_role": "observer"
+    },
+    {
+      "runtime": "claude-code",
+      "activity": "tool.start",
+      "verification": "observed_fact",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY",
+      "principal_role": "observer"
+    },
+    {
+      "runtime": "claude-code",
+      "activity": "session.start",
+      "verification": "observed_fact",
+      "origin": "LIVE_AGENT_EVENT",
+      "mode": "RECORDED_REPLAY",
+      "principal_role": "observer"
+    }
+  ],
+  "release_report": {
+    "origin": "LIVE_AGENT_EVENT",
+    "mode": "RECORDED_REPLAY",
+    "verification": "agent_claim",
+    "entity": "release",
+    "revision": 2,
+    "available_at": "2026-12-18T10:00:00.000000+00:00"
+  },
+  "context_readback": {
+    "origin": "LIVE_GRAPH_RESULT",
+    "mode": "RECORDED_REPLAY",
+    "codex_read_revision": 5,
+    "reopen_graph_revision": 10,
+    "claude_read_codex_decision": true,
+    "training_due": "2026-12-15T00:00:00.000000+00:00",
+    "affected_entity": "contract",
+    "impact": "unknown"
+  },
+  "documented_reason": {
+    "text": "Timeline status remained unknown because an agent claim alone cannot confirm a violation.",
+    "source": "Recorded cross-agent test"
+  }
+}

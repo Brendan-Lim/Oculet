@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "evidence/claims.v1.json": {
+      "bytes": 14450,
+      "sha256": "30b05a8f9df21185af5272dd768d9b7342fd52261d70467bbeac1c7d1274b55b"
+    },
+    "evidence/sample.rl": {
+      "bytes": 94208,
+      "sha256": "0cd48e183d77d19530679bd7af8b86480d79887b8824cb00ef1a1eb4ad452475"
+    },
+    "evidence/matched_database.py": {
+      "bytes": 11500,
+      "sha256": "8ff49e65e2053fa9a8afd164cbe44f5da65df5ff2933d850525b442b11311823"
+    },
+    "evidence/matched_comparison.py": {
+      "bytes": 7454,
+      "sha256": "fcf25016927ed5a3675a3238879bd6a54032f8513526f36d23a4cf390d08d029"
+    },
+    "frontend/src/content/historical-launch.v1.json": {
+      "bytes": 3218,
+      "sha256": "ef220ea1323c498d281cafd761b06afbe4ca5382123336f0bfadb345320ef70a"
+    },
+    "frontend/src/adapter/public/frozen/browser-inputs.v1.json": {
+      "bytes": 7013,
+      "sha256": "3275ec141acf36c5ac513527518ec8ca31c60f75054976518c67497c9a975fc1"
+    },
+    "frontend/src/adapter/public/frozen/workflow.mjs": {
+      "bytes": 8801,
+      "sha256": "4f9082130643782a9ae151294968147784132de9057f9fce157bbe1bf07d91d1"
+    }
+  }
+}

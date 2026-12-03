@@ -1,0 +1,160 @@
+{
+  "manifest": "oculet-capabilities",
+  "version": 4,
+  "as_of": "2026-12-03",
+  "source": "Recorded integration, application and browser verification summarized in docs/INTEGRATIONS.md and evidence/README.md.",
+  "verified": [
+    {
+      "id": "mcp-agents",
+      "lead": "Two coding agents, one graph",
+      "text": "Claude Code and Codex call Oculet over MCP in local tests, with durable receipts",
+      "evidence": [
+        "Integration evidence summary",
+        "Recorded agent hook observations"
+      ],
+      "providers": [
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "wispr-direct",
+      "lead": "A real Wispr note, read directly",
+      "text": "Oculet signed in with its own OAuth client on a dedicated Free account, read one owner-approved meeting summary, kept it in native Relate after reopening and matched a manual repeat read",
+      "evidence": [
+        "Integration evidence summary",
+        "Recorded Wispr read and native graph readback"
+      ],
+      "providers": [
+        "wispr-flow-notetaker"
+      ]
+    },
+    {
+      "id": "wispr-incident",
+      "lead": "From that note to an approved fix",
+      "text": "A synthetic engineering delay, a founder-confirmed timeline conflict, two isolated alternatives and one founder-approved internal change, verified after reopening Relate",
+      "evidence": [
+        "Recorded Wispr read and native graph readback"
+      ]
+    },
+    {
+      "id": "relate-native",
+      "lead": "The same graph, native and in your browser",
+      "text": "Native Relate reopens after restart, and the public demo runs the declared rules on Relate WASM in Chromium, WebKit and Firefox",
+      "evidence": [
+        "Native and browser parity results",
+        "Browser regression verification"
+      ]
+    },
+    {
+      "id": "gmail",
+      "lead": "Gmail",
+      "text": "Test-inbox reads and one owner-approved unsent test draft, independently read back",
+      "evidence": [
+        "Recorded test inbox workflow"
+      ],
+      "providers": [
+        "gmail"
+      ]
+    },
+    {
+      "id": "github-reads",
+      "lead": "GitHub",
+      "text": "Test-repository reads",
+      "evidence": [
+        "Integration evidence summary"
+      ],
+      "providers": [
+        "github"
+      ]
+    },
+    {
+      "id": "github-write",
+      "lead": "GitHub milestone write",
+      "text": "One founder-approved milestone title update in the dedicated test repository, independently read back and reconciled in native Relate",
+      "evidence": [
+        "Recorded GitHub milestone readback",
+        "Integration evidence summary"
+      ],
+      "providers": [
+        "github"
+      ]
+    },
+    {
+      "id": "detectors",
+      "lead": "Eight conflict classes",
+      "text": "Detectors matched 78 of 80 cases on a frozen synthetic corpus (80 of 80 after a separate, versioned adjudication)",
+      "evidence": [
+        "Deterministic conflict rule evaluation",
+        "Deterministic rule verification"
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "wispr-scope",
+      "lead": "Reads only what you approve",
+      "text": "Wispr access is a manual, read-only summary: no background sync, no transcripts, and Oculet never modified anything in Wispr",
+      "evidence": [
+        "Integration evidence summary"
+      ]
+    },
+    {
+      "id": "extraction",
+      "lead": "No guessed facts",
+      "text": "Automatic AI extraction from unstructured messages is off by default, so a message never becomes a business fact on its own",
+      "evidence": [
+        "Documented integration scope"
+      ]
+    },
+    {
+      "id": "outside-actions",
+      "lead": "Acts only through what you connect",
+      "text": "Oculet changes things only through integrations you approve. Changes made elsewhere are not blocked; they are caught once a connected tool reports them",
+      "evidence": [
+        "Product architecture and integration scope"
+      ]
+    },
+    {
+      "id": "demo-effects",
+      "lead": "An honest demo",
+      "text": "Gmail and GitHub effects in the public demo are simulated and labelled",
+      "evidence": [
+        "Synthetic export notes"
+      ]
+    }
+  ],
+  "not_yet": [
+    {
+      "id": "viktor-live",
+      "lead": "Live Viktor read",
+      "text": "The adapter passes controlled tests; a live read needs Viktor's API-key plan",
+      "evidence": [
+        "Integration evidence summary"
+      ],
+      "providers": [
+        "viktor"
+      ]
+    },
+    {
+      "id": "untested-tools",
+      "lead": "Happenstance and Grok Bot",
+      "text": "Happenstance publishes an MCP interface not yet tested with Oculet; Grok Bot is proposed",
+      "evidence": [
+        "Oculet provider registry"
+      ],
+      "providers": [
+        "happenstance",
+        "grok"
+      ]
+    },
+    {
+      "id": "usability",
+      "lead": "Usability study",
+      "text": "No human usability testing or measured time savings yet",
+      "evidence": [
+        "Connected-context benchmark"
+      ]
+    }
+  ]
+}

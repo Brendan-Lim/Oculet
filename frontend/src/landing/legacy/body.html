@@ -1,0 +1,161 @@
+
+<header class="lnav">
+  <a class="lnav-b" href="#/" id="lbrand"></a>
+  <nav aria-label="Site"><a href="#problem">The problem</a><a href="#workforce">Your workforce</a><a href="#futures">Parallel Futures</a><a href="#incident">Verified with Wispr</a><a href="#relate">Powered by Relate</a></nav>
+  <div class="lnav-r"><a class="btn btn--ghost btn--sm" href="#run">Run locally</a><a class="btn btn--primary btn--sm" href="#/demo/launch/1?play=1">See Oculet in action</a></div>
+</header>
+
+<main id="top">
+  <!-- 1 · HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-copy">
+      <div>
+        <div class="eyebrow">For founders running a company on AI agents</div>
+        <h1 id="h1">Many agents.<br><em>One watchful eye.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>Connect your AI workforce, catch conflicting decisions, understand their consequences and stay in control.</p>
+        <div class="hero-cta"><a class="btn btn--primary" href="#/demo/launch/1?play=1">See Oculet in action</a><a class="btn btn--ghost" href="#run">Run it locally</a></div>
+        <div class="hero-note mono">Runs in your browser on synthetic data · no sign-in</div>
+      </div>
+    </div>
+
+    <div class="scan" id="scan" aria-describedby="scanDesc">
+      <p id="scanDesc" class="sr-only">Illustration. Oculet, a small one-eyed cyclops, stands beside the scanner and watches. On the right, activity from four agents and tools drifts toward a blue scanner line. Each item becomes a typed business record on the blue graph on the left. When engineering moves the release to 14 December, the change travels along the dependency to a customer commitment due 11 December, which is marked as a confirmed timeline conflict.</p>
+      <div class="scan-graph" id="scanGraph" aria-hidden="true"><svg class="sg-svg" id="sgSvg"></svg><div class="sg-nodes" id="sgNodes"></div>
+        <div class="sg-cap" id="sgCap"><span class="mono">Business graph</span><span id="sgCapT">Records arrive as agents report</span></div>
+      </div>
+      <div class="scan-belt" id="belt" aria-hidden="true"></div>
+      <canvas class="scan-fx" id="fx" aria-hidden="true"></canvas>
+      <div class="scan-line" id="line" aria-hidden="true"><i></i><b></b></div>
+      <div class="scan-badge" id="badge" aria-hidden="true"><span class="sb-l">Observed → recorded</span><span class="sb-p"><span class="sb-n" id="badgeK">Commitment</span><span class="sb-s" id="badgeS">validated</span></span></div>
+      <div class="scan-tag mono" aria-hidden="true">Illustration · synthetic records · not live activity</div>
+      <button class="scan-pause" id="scanPause" type="button" aria-pressed="false">Pause</button>
+    </div>
+  </section>
+
+  <!-- 1b · RELATE PROOF STRIP (6C final polish §7): three recorded measurements, detail in #relate -->
+  <section class="rproof" id="proof" aria-labelledby="rpH"><div id="relProof"></div></section>
+
+  <!-- 2 · THE PROBLEM + VERIFIED SURVEY EVIDENCE (original layout, replaces the Assembly ink-to-paper sequence) -->
+  <section class="pb" id="problem" aria-labelledby="pbH">
+    <div class="pb-in">
+      <div class="pb-copy">
+        <h2 id="pbH" class="sec-h">The Problem</h2>
+        <p class="sec-sub">Every agent made a <em>reasonable decision.</em></p>
+        <p>Each AI agent works from its own context, and each choice makes sense on its own. Together they can quietly break a launch, overspend a budget or promise a customer something that no longer exists. Usually the founder finds out last.</p>
+      </div>
+      <div class="pb-week-w">
+        <ol class="pb-week" id="pbWeek" aria-label="Illustration: how a launch breaks in one week"></ol>
+        <div class="pb-tag mono">Illustration · synthetic week · the same pattern breaks <a href="#scenarios">budgets</a> and <a href="#scenarios">customer promises</a></div>
+      </div>
+      <p class="pb-turn"><span class="pb-m" id="pbMascot" aria-hidden="true"></span><span>Oculet does more than watch your agents. It connects their decisions in one business graph, shows you what each change breaks, and lets you compare fixes before anything runs. <em>You decide.</em></span></p>
+    </div>
+    <div class="evd" aria-labelledby="evdH">
+      <div class="evd-h"><h3 id="evdH">Oversight is already the hidden cost of agents</h3><p class="mono">Industry survey research · not Oculet results</p></div>
+      <div class="evd-viz" id="evdViz"></div>
+    </div>
+  </section>
+
+  <!-- 3 · THE REALISTIC AI WORKFORCE AND DISCONNECTED CONTEXT -->
+  <section class="wk" id="workforce" aria-labelledby="wkH">
+    <div class="wk-in">
+      <div class="wk-copy">
+        <h2 id="wkH" class="sec-h sec-h--inv">The AI Workforce</h2>
+        <p class="sec-sub sec-sub--inv">Six teammates. <em>Six versions of the truth.</em></p>
+        <p>A founder today can run engineering, marketing, sales and operations with autonomous agents, AI tools and business systems. Each one keeps its own context, and none of them sees the whole company.</p>
+        <div class="seg seg--inv" id="wkSeg" role="group" aria-label="Show the workforce"><button type="button" data-m="apart" aria-pressed="true">On their own</button><button type="button" data-m="joined" aria-pressed="false">With shared context</button></div>
+        <p class="wk-count" id="wkCount"></p>
+        <p class="wk-note mono" id="wkNote" aria-live="polite"></p>
+      </div>
+      <div class="wk-stage" id="wkStage">
+        <svg class="wk-lines" id="wkLines" aria-hidden="true"></svg>
+        <ul class="wk-col wk-col--l" id="wkL"></ul>
+        <div class="wk-core" id="wkCore"><div class="wk-m" id="wkMascot" aria-hidden="true"></div><b>One business graph</b><span id="wkCoreT">Not connected</span></div>
+        <ul class="wk-col wk-col--r" id="wkR"></ul>
+      </div>
+      <div class="wk-next" id="wkNext"></div>
+      <div class="wk-legend mono" id="wkLegend"></div>
+    </div>
+  </section>
+
+  <!-- 3 · BLAST RADIUS -->
+  <section class="br" id="blast" aria-labelledby="brH">
+    <!-- 6C final polish: the heading has its own full-width row so the visual can never paint over it -->
+    <header class="br-head">
+      <h2 id="brH" class="sec-h sec-h--sig">Business Blast Radius</h2>
+      <p class="sec-sub">One change. <em>Every promise it touches.</em></p>
+    </header>
+    <div class="sec-copy">
+      <p>When a record changes, Oculet asks Relate for every business record that depends on it, in order, with the evidence for each hop. You see the broken promise first and the proof one click later.</p>
+      <ol class="br-steps" id="brSteps">
+        <li data-s="0"><span class="br-n">1</span><span><b>Engineering moves Release 2.0</b><small>9 Dec → 14 Dec · reported over MCP by Claude Code</small></span></li>
+        <li data-s="1"><span class="br-n">2</span><span><b>{{onboarding}} requires it</b><small>Due 11 Dec · now three days early</small></span></li>
+        <li data-s="2"><span class="br-n">3</span><span><b>The {{existingCustomerLower}} is affected</b><small>The customer the commitment was made to</small></span></li>
+      </ol>
+      <button class="btn btn--outline btn--sm" id="brReplay" type="button">Replay</button>
+    </div>
+    <div class="br-stage" id="brStage" aria-hidden="true">
+      <svg class="br-svg" id="brSvg" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid meet">
+        <defs><pattern id="brGrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(17,17,17,.12)"/></pattern></defs>
+        <rect width="720" height="520" fill="url(#brGrid)"/>
+        <path id="brPathBg" d="M150 390 C 250 390, 250 150, 360 150 S 470 330, 560 300" fill="none" stroke="#cfc9bf" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path id="brPath" d="M150 390 C 250 390, 250 150, 360 150 S 470 330, 560 300" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <circle id="brDot" r="9" fill="#fff" stroke="#111" stroke-width="3"/>
+      </svg>
+      <div class="br-stops" id="brStops"></div>
+      <div class="br-tag mono">Illustration of path 1 of 3 returned for Release 2.0 · synthetic</div>
+    </div>
+  </section>
+
+  <!-- 4 · PARALLEL FUTURES · Eduardbodak cards + Learn Git Branching -->
+  <section class="pf" id="futures" aria-labelledby="pfH">
+    <div class="pf-copy">
+      <div><h2 id="pfH" class="sec-h sec-h--sig sec-h--hypo">Parallel Futures</h2>
+      <p class="sec-sub">Three futures. <em>One recorded moment.</em></p></div>
+      <p>Before anything runs, Oculet copies the business graph at one pinned revision and applies each proposed fix in isolation. You compare what each future changes. Nothing touches live records, GitHub or Gmail.</p>
+    </div>
+    <div class="pf-stage" id="pfStage">
+      <div class="pf-m" id="pfMascot" aria-hidden="true"></div>
+      <svg class="pf-svg" id="pfSvg" aria-hidden="true"></svg>
+      <div class="pf-root" id="pfRoot"><span class="pf-dot"></span><span class="mono">Recorded · r11 · pinned</span><b>CF-01 confirmed</b><small>Onboarding due 11 Dec · release 14 Dec</small></div>
+      <div class="pf-cards" id="pfCards"></div>
+    </div>
+    <p class="pf-foot mono">Illustration of the three alternatives the local native comparison returns · hypothetical outcomes · Oculet does not rank futures · the browser demo compares the two its portable contract declares</p>
+  </section>
+
+
+
+  
+  <section class="wi-s" id="incident" aria-labelledby="wiH"><div id="wiMount"></div></section>
+
+  <!-- 7 · ARCHITECTURE, VERIFIED CAPABILITIES AND LIMITATIONS -->
+  <section class="ex" id="relate" aria-labelledby="exH">
+    <div class="sec-copy">
+      <h2 id="exH" class="sec-h sec-h--sig sec-h--relate">Powered by Relate</h2>
+      <p class="sec-sub">Separate records can't show consequences. <em>Connected ones can.</em></p>
+      <p>Agents report changes on their own. Relate stores them as one connected business graph, so Oculet can follow every dependency from a change to the commitments it reaches. Oculet's own rules then decide whether those commitments still hold.</p>
+    </div>
+    <div class="ex-stage" id="exStage">
+      <div class="ex-stack" id="exStack" aria-hidden="true"></div>
+      <ul class="ex-labels" id="exLabels"></ul>
+      <svg class="ex-lines" id="exLines" aria-hidden="true"></svg>
+    </div>
+    <div class="rel-stats" id="relStats"></div>
+    <div class="rel-flow" id="relFlow"></div>
+    <div class="rel-ev" id="relEvidence"></div>
+    <div class="lim" id="lim"></div>
+  </section>
+  <!-- 6 · INTERACTIVE SCENARIOS -->
+  <section class="sc" id="scenarios" aria-labelledby="scH" aria-roledescription="carousel">
+    <h2 id="scH" class="sr-only">Try a scenario</h2>
+    <div class="sc-slides" id="scSlides"></div>
+    <div class="sc-ctrl"><div class="sc-ticks" id="scTicks"></div><div class="sc-btns"><button type="button" id="scPrev" aria-label="Previous scenario">‹</button><button type="button" id="scPlay" aria-label="Pause autoplay" aria-pressed="false">❚❚</button><button type="button" id="scNext" aria-label="Next scenario">›</button></div></div>
+  </section>
+  <section class="cta" id="run">
+    <h2>See it break.<br><em>Then fix it before it runs.</em></h2>
+    <div class="cta-b"><a class="btn btn--primary" href="#/demo/launch/1?play=1">See Oculet in action</a><a class="btn btn--outline" href="#run">Run locally with your agents</a></div>
+    <p class="mono cta-n">Public demo: synthetic data, graph logic computed in the browser by Relate WASM, external effects simulated and labelled. Local mode: your own Claude Code and Codex sessions over MCP.</p>
+  </section>
+  <footer class="lfoot"><span id="lfootB"></span><span class="mono">Open-source · built for the Relate by Neo4j hackathon</span></footer>
+</main>

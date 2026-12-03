@@ -1,0 +1,16 @@
+
+
+:root {
+  --on-ink: #ffffff;            /* text and marks on ink, ultramarine, conflict fills */
+  --edge: #b6afa4;              /* receded relationship stroke (approved base.css .ge) */
+  --edge-strong: #6f685e;       
+  
+  --on-ultra: #ffffff; --on-ultra-soft: #c9ccff; --on-ultra-mute: #aab0ff; --on-ultra-line: #e3e5ff; --on-ultra-faint: #dfe1ff;
+  --conflict-soft: #f8d5cf;     /* conflict caveat tint on the dark panel */
+  --edge-context: #cdc7bd;
+  --edge-agg: #8d867b;          /* aggregated summary edges (approved brand.css .ga) */
+  --hypo-ink: #0b4a6f;          /* text on hypothetical tint */
+  --conflict-deep: #6e1610;     /* serif finding text on conflict tint */
+  --find-ink: #3b0f0b;
+  --code-ink: #f3f1ec;          /* code text on ink panels */
+}

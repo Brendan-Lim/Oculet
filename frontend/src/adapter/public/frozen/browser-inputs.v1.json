@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "launch-delay-revise-training",
+      "scenario": "DEMO-A",
+      "available": "2026-12-18T08:00:00Z",
+      "due": "2026-12-15T08:00:00Z",
+      "alternative": "reschedule",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "release-campaign",
+          "release-campaign-support",
+          "release-contract"
+        ],
+        "approval": "completed",
+        "external": "none",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "final_state": "resolved_by_state",
+        "final_due": "2026-12-18",
+        "final_status": null
+      }
+    },
+    {
+      "id": "launch-delay-withdraw-training",
+      "scenario": "DEMO-A",
+      "available": "2026-12-19T08:00:00Z",
+      "due": "2026-12-17T08:00:00Z",
+      "alternative": "withdraw",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "release-campaign",
+          "release-campaign-support",
+          "release-contract"
+        ],
+        "approval": "completed",
+        "external": "none",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "final_state": "no_longer_applicable",
+        "final_due": "2026-12-17",
+        "final_status": "withdrawn"
+      }
+    },
+    {
+      "id": "launch-earlier-release",
+      "scenario": "DEMO-A",
+      "available": "2026-12-10T08:00:00Z",
+      "due": "2026-12-15T08:00:00Z",
+      "alternative": "none",
+      "native": {
+        "initial": "clear",
+        "paths": [
+          "release-campaign",
+          "release-campaign-support",
+          "release-contract"
+        ],
+        "approval": "not_applicable",
+        "external": "none",
+        "branch_count": 0,
+        "unchanged_in_simulation": true,
+        "final_state": "clear",
+        "final_due": "2026-12-15",
+        "final_status": null
+      }
+    },
+    {
+      "id": "launch-missing-evidence",
+      "scenario": "DEMO-A",
+      "available": null,
+      "due": "2026-12-15T08:00:00Z",
+      "alternative": "none",
+      "native": {
+        "initial": "unknown",
+        "paths": [
+          "release-campaign",
+          "release-campaign-support",
+          "release-contract"
+        ],
+        "approval": "not_applicable",
+        "external": "none",
+        "branch_count": 0,
+        "unchanged_in_simulation": true,
+        "final_state": "requires_evidence",
+        "final_due": "2026-12-15",
+        "final_status": null
+      }
+    },
+    {
+      "id": "budget-competing-and-stale",
+      "scenario": "DEMO-B",
+      "capacity": 100,
+      "first": 60,
+      "requested": 60,
+      "intervening": 10,
+      "replacement": 25,
+      "alternative": "reduce",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "budget-campaign"
+        ],
+        "approval": "completed",
+        "intervening_approval": "stale",
+        "external": "none",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "remaining": 5,
+        "final_state": "requires_founder_review"
+      }
+    },
+    {
+      "id": "budget-parameter-change",
+      "scenario": "DEMO-B",
+      "capacity": 90,
+      "first": 50,
+      "requested": 55,
+      "intervening": 0,
+      "replacement": 35,
+      "alternative": "reduce",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "budget-campaign"
+        ],
+        "approval": "completed",
+        "intervening_approval": "not_applicable",
+        "external": "none",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "remaining": 5,
+        "final_state": "requires_founder_review"
+      }
+    },
+    {
+      "id": "budget-fits",
+      "scenario": "DEMO-B",
+      "capacity": 125,
+      "first": 40,
+      "requested": 60,
+      "intervening": 0,
+      "replacement": 60,
+      "alternative": "none",
+      "native": {
+        "initial": "clear",
+        "paths": [
+          "budget-campaign"
+        ],
+        "approval": "not_applicable",
+        "intervening_approval": "not_applicable",
+        "external": "none",
+        "branch_count": 0,
+        "unchanged_in_simulation": true,
+        "remaining": 25,
+        "final_state": "clear"
+      }
+    },
+    {
+      "id": "prospect-withdraw-and-draft",
+      "scenario": "DEMO-C",
+      "capability": "withdrawn",
+      "alternative": "withdraw_and_draft",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "release-contract"
+        ],
+        "approval": "completed",
+        "external": "simulated_unsent_draft",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "final_state": "no_longer_applicable",
+        "lead_state": "potential"
+      }
+    },
+    {
+      "id": "prospect-draft-only",
+      "scenario": "DEMO-C",
+      "capability": "unavailable",
+      "alternative": "draft_only",
+      "native": {
+        "initial": "confirmed",
+        "paths": [
+          "release-contract"
+        ],
+        "approval": "completed",
+        "external": "simulated_unsent_draft",
+        "branch_count": 2,
+        "unchanged_in_simulation": true,
+        "final_state": "requires_founder_review",
+        "lead_state": "potential"
+      }
+    },
+    {
+      "id": "prospect-capability-available",
+      "scenario": "DEMO-C",
+      "capability": "available",
+      "alternative": "none",
+      "native": {
+        "initial": "clear",
+        "paths": [
+          "release-contract"
+        ],
+        "approval": "not_applicable",
+        "external": "none",
+        "branch_count": 0,
+        "unchanged_in_simulation": true,
+        "final_state": "clear",
+        "lead_state": "potential"
+      }
+    },
+    {
+      "id": "prospect-unknown-capability",
+      "scenario": "DEMO-C",
+      "capability": null,
+      "alternative": "none",
+      "native": {
+        "initial": "unknown",
+        "paths": [
+          "release-contract"
+        ],
+        "approval": "not_applicable",
+        "external": "none",
+        "branch_count": 0,
+        "unchanged_in_simulation": true,
+        "final_state": "requires_evidence",
+        "lead_state": "potential"
+      }
+    }
+  ],
+  "cypher": {
+    "timeline": "RETURN $due < $available AS violated",
+    "capacity": "RETURN $reserved + $requested > $capacity AS violated",
+    "capability": "\n        RETURN CASE WHEN $status IN ['cancelled','withdrawn','unavailable'] THEN true\n                    WHEN $status IN ['available','active'] THEN false\n                    ELSE null END AS violated\n    "
+  },
+  "impact_query": "\nMATCH (root:Entity {id:$anchor})<-[rel:DEPENDS_ON]-(dependent:Entity)\nWHERE rel.quality = 'direct'\nRETURN dependent.entity_id AS dependent_id, rel.id AS relationship_id,\n       rel.evidence_ids AS evidence_ids, rel.verification AS verification\nORDER BY dependent_id, relationship_id LIMIT $limit\n",
+  "evidence_categories": [
+    "synthetic_input",
+    "native_or_wasm_graph_computation",
+    "hypothetical_change",
+    "synthetic_provider_effect"
+  ]
+}

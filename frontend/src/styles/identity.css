@@ -1,0 +1,25 @@
+
+:root {
+  --pv-claude-code-ink: #9a3c1b;  --pv-claude-code-tint: #f6d2bf;  --pv-claude-code-accent: #e07a4f;
+  --pv-codex-ink: #3f34a8;        --pv-codex-tint: #d9d5fa;        --pv-codex-accent: #8b7ff0;
+  --pv-viktor-ink: #9c2560;       --pv-viktor-tint: #f5cde0;       --pv-viktor-accent: #e0679f;
+  --pv-happenstance-ink: #22663a; --pv-happenstance-tint: #c8e8d3; --pv-happenstance-accent: #4fae6f;
+  --pv-grok-ink: #232326;         --pv-grok-tint: #dcdad6;         --pv-grok-accent: #77767d;
+  --pv-wispr-flow-notetaker-ink: #5d3fa8; --pv-wispr-flow-notetaker-tint: #e0d6f8; --pv-wispr-flow-notetaker-accent: #a48ae6;
+  --pv-gmail-ink: #a82f22;        --pv-gmail-tint: #f7cfc8;        --pv-gmail-accent: #e5705f;
+  --pv-github-ink: #2f3b4d;       --pv-github-tint: #d3dbe6;       --pv-github-accent: #7d8ba1;
+  --pv-neutral-ink: var(--iron);  --pv-neutral-tint: var(--linen); --pv-neutral-accent: var(--graphite);
+}
+.pv-tile { --pv-ink: var(--pv-neutral-ink); --pv-tint: var(--pv-neutral-tint); --pv-accent: var(--pv-neutral-accent);
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--pv-tint); color: var(--pv-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pv-ink) 18%, transparent); }
+.pv-tile--lg { width: 44px; height: 44px; border-radius: 12px; }
+.pv-tile--sm { width: 22px; height: 22px; border-radius: 6px; }
+.pv-claude-code { --pv-ink: var(--pv-claude-code-ink); --pv-tint: var(--pv-claude-code-tint); --pv-accent: var(--pv-claude-code-accent); }
+.pv-codex { --pv-ink: var(--pv-codex-ink); --pv-tint: var(--pv-codex-tint); --pv-accent: var(--pv-codex-accent); }
+.pv-viktor { --pv-ink: var(--pv-viktor-ink); --pv-tint: var(--pv-viktor-tint); --pv-accent: var(--pv-viktor-accent); }
+.pv-happenstance { --pv-ink: var(--pv-happenstance-ink); --pv-tint: var(--pv-happenstance-tint); --pv-accent: var(--pv-happenstance-accent); }
+.pv-grok { --pv-ink: var(--pv-grok-ink); --pv-tint: var(--pv-grok-tint); --pv-accent: var(--pv-grok-accent); }
+.pv-wispr-flow-notetaker { --pv-ink: var(--pv-wispr-flow-notetaker-ink); --pv-tint: var(--pv-wispr-flow-notetaker-tint); --pv-accent: var(--pv-wispr-flow-notetaker-accent); }
+.pv-gmail { --pv-ink: var(--pv-gmail-ink); --pv-tint: var(--pv-gmail-tint); --pv-accent: var(--pv-gmail-accent); }
+.pv-github { --pv-ink: var(--pv-github-ink); --pv-tint: var(--pv-github-tint); --pv-accent: var(--pv-github-accent); }

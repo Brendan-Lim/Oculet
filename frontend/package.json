@@ -1,0 +1,33 @@
+{
+  "name": "oculet-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Oculet application and credential-free Relate WebAssembly demonstration.",
+  "scripts": {
+    "dev": "vite --mode native",
+    "dev:public": "vite --mode public",
+    "build": "tsc --noEmit -p . && vite build --mode public --outDir dist/public && vite build --mode native --outDir dist/local",
+    "typecheck": "tsc --noEmit -p .",
+    "preview": "vite preview --mode public --outDir dist/public"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@relate/relate-wasm": "1.2.0",
+    "@xyflow/react": "12.12.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "elkjs": "0.13.0",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,73 @@
+
+:root {
+  /* 1 · Brand and presentation (Refero VIS-01 values kept, accent promoted) */
+  --canvas: #faf9f6;          /* VIS-01 canvas cream */
+  --linen: #f1eee9;           /* VIS-01 linen */
+  --stone: #d3cec6;           /* VIS-01 stone */
+  --sand: #e8e3da;            /* between linen and stone, for pressed and island rims */
+  --hairline: #dedbd6;        /* VIS-01 hairline (decorative only) */
+  --white: #ffffff;
+  --ink: #111111;             /* VIS-01 ink */
+  --iron: #414141;            /* VIS-01 iron: secondary text */
+  --graphite: #585858;        /* VIS-01 graphite: tertiary text, 6.6:1 on canvas */
+  --control: #8a8379;         /* input boundary, >= 3:1 */
+  --ultra: #0007cb;           /* VIS-01 electric violet: Oculet brand ultramarine */
+  --ultra-bright: #2a34ff;    /* glow core on dark */
+  --ultra-deep: #05086b;      /* brand dark field */
+  --ultra-night: #070a2e;     /* hero night (landing section 2 only) */
+  --ultra-mist: #e9eaff;      /* brand tint */
+
+  /* 2 · Operational semantics: glyph + word + colour, never colour alone */
+  --conflict: #b3261e;  --conflict-tint: #fde9e5; --conflict-ring: #e0553f;
+  --potential: #7a5200; --potential-tint: #fbf0d6; --potential-ring: #d9a326;
+  --unknown: #4f4b45;   --unknown-tint: #eeebe6;
+  --verified: #1f6a3f;  --verified-tint: #e2f1e6; --verified-ring: #57a774;
+  --sim: #6b3596;       --sim-tint: #f3eafa;        /* simulated external effect */
+  --changed: #111111;                                 /* changed record = inverted ink */
+
+  /* 3 · Department grouping: identity, never state. -mid = dots, rings, agent edges; -solid = filled roundels behind white initials (>= 5:1) */
+  --dep-founder: #e9e4dc;     --dep-founder-ink: #3d3933;     --dep-founder-mid: #8b8378; --dep-founder-solid: #6e665b;
+  --dep-engineering: #d9eeea; --dep-engineering-ink: #0c5650; --dep-engineering-mid: #2a9a8c; --dep-engineering-solid: #1c7c70;
+  --dep-marketing: #fbe2ea;   --dep-marketing-ink: #96204d;   --dep-marketing-mid: #de5b8a; --dep-marketing-solid: #c13469;
+  --dep-sales: #fde5cf;       --dep-sales-ink: #85400c;       --dep-sales-mid: #ec8a3b; --dep-sales-solid: #b3540c;
+  --dep-support: #e9e4f7;     --dep-support-ink: #4a3a8c;     --dep-support-mid: #8b74d1; --dep-support-solid: #6a51c4;
+  --dep-finance: #e8ead2;     --dep-finance-ink: #555619;     --dep-finance-mid: #9c9b39; --dep-finance-solid: #6b6a17;
+
+  /* 4 · Hypothetical (blueprint). In the product, ultramarine appears ONLY here and in the brand mark */
+  --hypo: #0369a1;   --hypo-tint: #e8f4fc;  --hypo-grid: #bfe0f5;  --hypo-paper: #f4fafe;
+
+  /* Type */
+  --font-display: "Geist", "Inter", "Helvetica Neue", Arial, sans-serif;   /* 300 at display sizes */
+  --font-ui: "Geist", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;          /* italic turn-lines and finding sentences */
+  --font-mono: "Geist Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --t-hero: clamp(48px, 6.4vw, 92px);
+  --t-display: clamp(36px, 4.2vw, 60px);
+  --t-h1: 34px; --t-h2: 26px; --t-h3: 20px;
+  --t-body: 15px; --t-sm: 13px; --t-xs: 12px; --t-2xs: 11px;
+  --track-label: .08em;
+
+  /* Space (4 px base, VIS-01 scale) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s20: 80px; --s24: 96px;
+
+  /* Shape: controls keep VIS-01 4 px; graph objects and stages are allowed to be softer (documented deviation) */
+  --r-control: 4px; --r-node: 12px; --r-island: 28px; --r-stage: 20px; --r-round: 999px;
+
+  /* Depth: selective. Flat by default (VIS-01); depth only for the focused graph layer, floating panels and hero stage */
+  --shadow-node: 0 1px 0 rgba(17,17,17,.04), 0 6px 18px -10px rgba(17,17,17,.28);
+  --shadow-lift: 0 2px 0 rgba(17,17,17,.04), 0 18px 40px -18px rgba(17,17,17,.38);
+  --shadow-float: 0 24px 60px -24px rgba(5,8,107,.35), 0 2px 0 rgba(17,17,17,.04);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2,.8,.2,1);          /* MotionSites Scanner button curve */
+  --ease-inout: cubic-bezier(.65,0,.35,1);       /* GSAP power3.inOut equivalent (Creative Clutter) */
+  --ease-in: cubic-bezier(.4,0,1,1);
+  --d-micro: 160ms; --d-ui: 260ms; --d-focus: 520ms; --d-layout: 1250ms; --d-hop: 700ms;
+
+  /* Layout */
+  --nav-w: 216px; --inspector-w: 380px; --top-h: 56px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-micro: 0ms; --d-ui: 0ms; --d-focus: 0ms; --d-layout: 0ms; --d-hop: 0ms; }
+}

@@ -1,0 +1,1589 @@
+{
+  "schema_version": 1,
+  "company": {
+    "name": "Northfern Works",
+    "description": "Fictional small workflow-tools company",
+    "business_functions": [
+      "engineering",
+      "marketing",
+      "sales",
+      "finance",
+      "support"
+    ],
+    "agents": [
+      "engineering-agent",
+      "marketing-agent",
+      "sales-agent"
+    ]
+  },
+  "callers": {
+    "founder": {
+      "actor_id": "owner-synthetic",
+      "namespace": "synthetic-founder",
+      "scope": "company",
+      "verification": "founder_confirmed",
+      "events": [
+        "entity.revise",
+        "dependency.revise",
+        "resource.define",
+        "resource.release"
+      ],
+      "resource_ids": [
+        "campaign-budget",
+        "support-hours"
+      ]
+    },
+    "engineering": {
+      "actor_id": "adapter-engineering",
+      "namespace": "synthetic-engineering",
+      "scope": "milestones",
+      "verification": "observed_fact",
+      "events": [
+        "entity.revise"
+      ]
+    },
+    "marketing": {
+      "actor_id": "actor-marketing",
+      "namespace": "synthetic-agents",
+      "scope": "marketing",
+      "verification": "agent_claim",
+      "events": [
+        "resource.reserve",
+        "resource.release",
+        "entity.revise"
+      ],
+      "agent_id": "marketing-agent",
+      "resource_ids": [
+        "campaign-budget",
+        "support-hours"
+      ]
+    },
+    "sales": {
+      "actor_id": "actor-sales",
+      "namespace": "synthetic-agents",
+      "scope": "sales",
+      "verification": "agent_claim",
+      "events": [
+        "resource.reserve",
+        "entity.revise",
+        "resource.release"
+      ],
+      "agent_id": "sales-agent",
+      "resource_ids": [
+        "campaign-budget",
+        "support-hours"
+      ]
+    },
+    "inbox": {
+      "actor_id": "adapter-inbox",
+      "namespace": "synthetic-inbox",
+      "scope": "test-mailbox",
+      "verification": "observed_fact",
+      "events": [
+        "activity.record"
+      ]
+    },
+    "extractor": {
+      "actor_id": "candidate-parser",
+      "namespace": "synthetic-extraction",
+      "scope": "test-mailbox",
+      "verification": "ai_interpretation",
+      "events": [
+        "entity.revise"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "A",
+      "title": "The broken product launch",
+      "events": [
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "engineering",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "engineering",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "engineering",
+              "entity_kind": "BusinessFunction",
+              "title": "Engineering"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:engineering",
+                "content": "Recorded synthetic input engineering."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "marketing",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "marketing",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "marketing",
+              "entity_kind": "BusinessFunction",
+              "title": "Marketing"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:marketing",
+                "content": "Recorded synthetic input marketing."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "sales",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "sales",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "sales",
+              "entity_kind": "BusinessFunction",
+              "title": "Sales"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:sales",
+                "content": "Recorded synthetic input sales."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "engineering-agent",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "engineering-agent",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "engineering-agent",
+              "entity_kind": "Agent",
+              "title": "Engineering planning agent"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:engineering-agent",
+                "content": "Recorded synthetic input engineering-agent."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "marketing-agent",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "marketing-agent",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "marketing-agent",
+              "entity_kind": "Agent",
+              "title": "Marketing operations agent"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:marketing-agent",
+                "content": "Recorded synthetic input marketing-agent."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "sales-agent",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "sales-agent",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "sales-agent",
+              "entity_kind": "Agent",
+              "title": "Sales operations agent"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:sales-agent",
+                "content": "Recorded synthetic input sales-agent."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "engineering",
+          "event": {
+            "schema_version": 1,
+            "event_id": "export-release",
+            "source_namespace": "synthetic-engineering",
+            "source_scope": "milestones",
+            "source_record_id": "export-release",
+            "source_revision": 1,
+            "actor_id": "adapter-engineering",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "observed_fact",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "export-release",
+              "entity_kind": "Milestone",
+              "title": "Export release",
+              "available_at": "2026-12-10T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:export-release",
+                "content": "Recorded synthetic input export-release."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "announce",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "announce",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "announce",
+              "entity_kind": "Task",
+              "title": "Schedule export announcement"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:announce",
+                "content": "Recorded synthetic input announce."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "launch-plan",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "launch-plan",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "launch-plan",
+              "entity_kind": "Decision",
+              "title": "Launch readiness decision"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:launch-plan",
+                "content": "Recorded synthetic input launch-plan."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "training",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "training",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "training",
+              "entity_kind": "Commitment",
+              "title": "Train Cedar Vale on export",
+              "due_at": "2026-12-12T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:training",
+                "content": "Recorded synthetic input training."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "undated-training",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "undated-training",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "undated-training",
+              "entity_kind": "Commitment",
+              "title": "Confirm an undated training session"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:undated-training",
+                "content": "Recorded synthetic input undated-training."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "retired-training",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "retired-training",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "retired-training",
+              "entity_kind": "Commitment",
+              "title": "Withdrawn training commitment",
+              "due_at": "2026-12-11T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:retired-training",
+                "content": "Recorded synthetic input retired-training."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "inferred-training",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "inferred-training",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "inferred-training",
+              "entity_kind": "Commitment",
+              "title": "Tentatively linked engagement",
+              "due_at": "2026-12-11T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:inferred-training",
+                "content": "Recorded synthetic input inferred-training."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "cedar-vale",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "cedar-vale",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "cedar-vale",
+              "entity_kind": "Customer",
+              "title": "Cedar Vale Studios"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:cedar-vale",
+                "content": "Recorded synthetic input cedar-vale."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "support-faq",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "support-faq",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "support-faq",
+              "entity_kind": "Task",
+              "title": "Maintain unrelated support FAQ"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:support-faq",
+                "content": "Recorded synthetic input support-faq."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "engineering-agent:RESPONSIBLE_FOR:engineering:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "engineering-agent:RESPONSIBLE_FOR:engineering",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "engineering-agent",
+              "object_id": "engineering",
+              "relationship": "RESPONSIBLE_FOR",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:engineering-agent:RESPONSIBLE_FOR:engineering:r1",
+                "content": "Recorded synthetic input engineering-agent:RESPONSIBLE_FOR:engineering:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "marketing-agent:RESPONSIBLE_FOR:marketing:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "marketing-agent:RESPONSIBLE_FOR:marketing",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "marketing-agent",
+              "object_id": "marketing",
+              "relationship": "RESPONSIBLE_FOR",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:marketing-agent:RESPONSIBLE_FOR:marketing:r1",
+                "content": "Recorded synthetic input marketing-agent:RESPONSIBLE_FOR:marketing:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "sales-agent:RESPONSIBLE_FOR:sales:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "sales-agent:RESPONSIBLE_FOR:sales",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "sales-agent",
+              "object_id": "sales",
+              "relationship": "RESPONSIBLE_FOR",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:sales-agent:RESPONSIBLE_FOR:sales:r1",
+                "content": "Recorded synthetic input sales-agent:RESPONSIBLE_FOR:sales:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "announce:DEPENDS_ON:export-release:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "announce:DEPENDS_ON:export-release",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "announce",
+              "object_id": "export-release",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:announce:DEPENDS_ON:export-release:r1",
+                "content": "Recorded synthetic input announce:DEPENDS_ON:export-release:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "launch-plan:DEPENDS_ON:export-release:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "launch-plan:DEPENDS_ON:export-release",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "launch-plan",
+              "object_id": "export-release",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:launch-plan:DEPENDS_ON:export-release:r1",
+                "content": "Recorded synthetic input launch-plan:DEPENDS_ON:export-release:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "training:DEPENDS_ON:announce:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "training:DEPENDS_ON:announce",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "training",
+              "object_id": "announce",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:training:DEPENDS_ON:announce:r1",
+                "content": "Recorded synthetic input training:DEPENDS_ON:announce:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "training:DEPENDS_ON:launch-plan:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "training:DEPENDS_ON:launch-plan",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "training",
+              "object_id": "launch-plan",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:training:DEPENDS_ON:launch-plan:r1",
+                "content": "Recorded synthetic input training:DEPENDS_ON:launch-plan:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "undated-training:DEPENDS_ON:announce:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "undated-training:DEPENDS_ON:announce",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "undated-training",
+              "object_id": "announce",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:undated-training:DEPENDS_ON:announce:r1",
+                "content": "Recorded synthetic input undated-training:DEPENDS_ON:announce:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "cedar-vale:DEPENDS_ON:training:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "cedar-vale:DEPENDS_ON:training",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "cedar-vale",
+              "object_id": "training",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:cedar-vale:DEPENDS_ON:training:r1",
+                "content": "Recorded synthetic input cedar-vale:DEPENDS_ON:training:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "announce:DEPENDS_ON:launch-plan:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "announce:DEPENDS_ON:launch-plan",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "announce",
+              "object_id": "launch-plan",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:announce:DEPENDS_ON:launch-plan:r1",
+                "content": "Recorded synthetic input announce:DEPENDS_ON:launch-plan:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "launch-plan:DEPENDS_ON:announce:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "launch-plan:DEPENDS_ON:announce",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "launch-plan",
+              "object_id": "announce",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:launch-plan:DEPENDS_ON:announce:r1",
+                "content": "Recorded synthetic input launch-plan:DEPENDS_ON:announce:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "retired-training:DEPENDS_ON:export-release:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "retired-training:DEPENDS_ON:export-release",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "retired-training",
+              "object_id": "export-release",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:retired-training:DEPENDS_ON:export-release:r1",
+                "content": "Recorded synthetic input retired-training:DEPENDS_ON:export-release:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "retired-training:DEPENDS_ON:export-release:r2",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "retired-training:DEPENDS_ON:export-release",
+            "source_revision": 2,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "retired-training",
+              "object_id": "export-release",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": false
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:retired-training:DEPENDS_ON:export-release:r2",
+                "content": "Recorded synthetic input retired-training:DEPENDS_ON:export-release:r2."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "inferred-training:DEPENDS_ON:export-release:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "inferred-training:DEPENDS_ON:export-release",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "inferred-training",
+              "object_id": "export-release",
+              "relationship": "DEPENDS_ON",
+              "quality": "inferred",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:inferred-training:DEPENDS_ON:export-release:r1",
+                "content": "Recorded synthetic input inferred-training:DEPENDS_ON:export-release:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "support-faq:SUPPORTS:export-release:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "support-faq:SUPPORTS:export-release",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "support-faq",
+              "object_id": "export-release",
+              "relationship": "SUPPORTS",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:support-faq:SUPPORTS:export-release:r1",
+                "content": "Recorded synthetic input support-faq:SUPPORTS:export-release:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "engineering",
+          "event": {
+            "schema_version": 1,
+            "event_id": "export-release-delay",
+            "source_namespace": "synthetic-engineering",
+            "source_scope": "milestones",
+            "source_record_id": "export-release",
+            "source_revision": 3,
+            "actor_id": "adapter-engineering",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "observed_fact",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "export-release",
+              "entity_kind": "Milestone",
+              "title": "Export release",
+              "available_at": "2026-12-20T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:export-release-delay",
+                "content": "Recorded synthetic input export-release-delay."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "engineering",
+          "event": {
+            "schema_version": 1,
+            "event_id": "export-release-late-old",
+            "source_namespace": "synthetic-engineering",
+            "source_scope": "milestones",
+            "source_record_id": "export-release",
+            "source_revision": 2,
+            "actor_id": "adapter-engineering",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "observed_fact",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "export-release",
+              "entity_kind": "Milestone",
+              "title": "Export release",
+              "available_at": "2026-12-14T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:export-release-late-old",
+                "content": "Recorded synthetic input export-release-late-old."
+              }
+            ]
+          },
+          "expected": "accepted"
+        }
+      ],
+      "expected": {
+        "root": "export-release",
+        "revision": 3,
+        "history_revisions": [
+          1,
+          2,
+          3
+        ],
+        "affected": [
+          "announce",
+          "cedar-vale",
+          "launch-plan",
+          "training",
+          "undated-training"
+        ],
+        "training_paths": [
+          [
+            "export-release",
+            "announce",
+            "training"
+          ],
+          [
+            "export-release",
+            "launch-plan",
+            "training"
+          ],
+          [
+            "export-release",
+            "announce",
+            "launch-plan",
+            "training"
+          ],
+          [
+            "export-release",
+            "launch-plan",
+            "announce",
+            "training"
+          ]
+        ],
+        "timeline": {
+          "training": "conflict",
+          "undated-training": "unknown"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "title": "The double-spent budget",
+      "events": [
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "campaign-budget",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "campaign-budget",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "resource.define",
+              "resource_id": "campaign-budget",
+              "title": "December campaign budget",
+              "capacity": 100,
+              "unit": "test_credits"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:campaign-budget",
+                "content": "Recorded synthetic input campaign-budget."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "support-hours",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "support-hours",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "resource.define",
+              "resource_id": "support-hours",
+              "title": "December support capacity",
+              "capacity": 12,
+              "unit": "hours"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:support-hours",
+                "content": "Recorded synthetic input support-hours."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "marketing",
+          "event": {
+            "schema_version": 1,
+            "event_id": "campaign-reserve-a",
+            "source_namespace": "synthetic-agents",
+            "source_scope": "marketing",
+            "source_record_id": "campaign-reserve-a",
+            "source_revision": 1,
+            "actor_id": "actor-marketing",
+            "agent_id": "marketing-agent",
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "agent_claim",
+            "payload": {
+              "kind": "resource.reserve",
+              "resource_id": "campaign-budget",
+              "reservation_id": "campaign-reserve-a",
+              "quantity": 60
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:campaign-reserve-a",
+                "content": "Recorded synthetic input campaign-reserve-a."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "sales",
+          "event": {
+            "schema_version": 1,
+            "event_id": "campaign-reserve-b",
+            "source_namespace": "synthetic-agents",
+            "source_scope": "sales",
+            "source_record_id": "campaign-reserve-b",
+            "source_revision": 1,
+            "actor_id": "actor-sales",
+            "agent_id": "sales-agent",
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "agent_claim",
+            "payload": {
+              "kind": "resource.reserve",
+              "resource_id": "campaign-budget",
+              "reservation_id": "campaign-reserve-b",
+              "quantity": 60
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:campaign-reserve-b",
+                "content": "Recorded synthetic input campaign-reserve-b."
+              }
+            ]
+          },
+          "expected": "rejected"
+        },
+        {
+          "caller": "sales",
+          "event": {
+            "schema_version": 1,
+            "event_id": "release-other",
+            "source_namespace": "synthetic-agents",
+            "source_scope": "sales",
+            "source_record_id": "release-other",
+            "source_revision": 1,
+            "actor_id": "actor-sales",
+            "agent_id": "sales-agent",
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "agent_claim",
+            "payload": {
+              "kind": "resource.release",
+              "resource_id": "campaign-budget",
+              "reservation_id": "campaign-reserve-a"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:release-other",
+                "content": "Recorded synthetic input release-other."
+              }
+            ]
+          },
+          "expected": "rejected"
+        }
+      ],
+      "expected": {
+        "resource": "campaign-budget",
+        "capacity": 100,
+        "available": 40,
+        "held": 60,
+        "unit": "test_credits"
+      }
+    },
+    {
+      "id": "C",
+      "title": "The prospect that became a customer risk",
+      "events": [
+        {
+          "caller": "marketing",
+          "event": {
+            "schema_version": 1,
+            "event_id": "juniper-brush",
+            "source_namespace": "synthetic-agents",
+            "source_scope": "marketing",
+            "source_record_id": "juniper-brush",
+            "source_revision": 1,
+            "actor_id": "actor-marketing",
+            "agent_id": "marketing-agent",
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "agent_claim",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "juniper-brush",
+              "entity_kind": "Lead",
+              "title": "Juniper Brush Studio",
+              "status": "prospective"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:juniper-brush",
+                "content": "Recorded synthetic input juniper-brush."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "bulk-export",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "bulk-export",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "bulk-export",
+              "entity_kind": "Milestone",
+              "title": "Bulk export capability"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:bulk-export",
+                "content": "Recorded synthetic input bulk-export."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "inbox",
+          "event": {
+            "schema_version": 1,
+            "event_id": "reply-01",
+            "source_namespace": "synthetic-inbox",
+            "source_scope": "test-mailbox",
+            "source_record_id": "reply-01",
+            "source_revision": 1,
+            "actor_id": "adapter-inbox",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "observed_fact",
+            "payload": {
+              "kind": "activity.record",
+              "summary": "Positive reply mentions bulk export",
+              "related_entity_id": "juniper-brush"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "message",
+                "source_ref": "fixture:reply-01",
+                "content": "From: prospect@juniper.invalid\nCould you share how bulk export might work? We are exploring it for next month."
+              }
+            ],
+            "checkpoint": {
+              "sequence": 1,
+              "cursor": "position-1"
+            }
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "extractor",
+          "event": {
+            "schema_version": 1,
+            "event_id": "candidate-demand",
+            "source_namespace": "synthetic-extraction",
+            "source_scope": "test-mailbox",
+            "source_record_id": "candidate-demand",
+            "source_revision": 1,
+            "actor_id": "candidate-parser",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "ai_interpretation",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "juniper-brush",
+              "entity_kind": "Lead",
+              "title": "Juniper Brush Studio",
+              "status": "qualified"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "message",
+                "source_ref": "fixture:candidate-demand",
+                "content": "Unverified extraction candidate. Interest alone does not establish qualification."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "sales",
+          "event": {
+            "schema_version": 1,
+            "event_id": "tentative-promise",
+            "source_namespace": "synthetic-agents",
+            "source_scope": "sales",
+            "source_record_id": "tentative-promise",
+            "source_revision": 1,
+            "actor_id": "actor-sales",
+            "agent_id": "sales-agent",
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "agent_claim",
+            "payload": {
+              "kind": "entity.revise",
+              "entity_id": "tentative-promise",
+              "entity_kind": "Commitment",
+              "title": "Proposed lead follow-up",
+              "status": "proposed",
+              "due_at": "2026-12-11T12:00:00Z"
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:tentative-promise",
+                "content": "Recorded synthetic input tentative-promise."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "tentative-promise:DEPENDS_ON:bulk-export:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "tentative-promise:DEPENDS_ON:bulk-export",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "tentative-promise",
+              "object_id": "bulk-export",
+              "relationship": "DEPENDS_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:tentative-promise:DEPENDS_ON:bulk-export:r1",
+                "content": "Recorded synthetic input tentative-promise:DEPENDS_ON:bulk-export:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        },
+        {
+          "caller": "founder",
+          "event": {
+            "schema_version": 1,
+            "event_id": "juniper-brush:RELIES_ON:tentative-promise:r1",
+            "source_namespace": "synthetic-founder",
+            "source_scope": "company",
+            "source_record_id": "juniper-brush:RELIES_ON:tentative-promise",
+            "source_revision": 1,
+            "actor_id": "owner-synthetic",
+            "agent_id": null,
+            "occurred_at": "2026-11-05T09:20:00Z",
+            "observed_at": "2026-11-05T09:20:00Z",
+            "verification": "founder_confirmed",
+            "payload": {
+              "kind": "dependency.revise",
+              "subject_id": "juniper-brush",
+              "object_id": "tentative-promise",
+              "relationship": "RELIES_ON",
+              "quality": "direct",
+              "active": true
+            },
+            "evidence": [
+              {
+                "id": "primary",
+                "format": "structured_record",
+                "source_ref": "fixture:juniper-brush:RELIES_ON:tentative-promise:r1",
+                "content": "Recorded synthetic input juniper-brush:RELIES_ON:tentative-promise:r1."
+              }
+            ]
+          },
+          "expected": "accepted"
+        }
+      ],
+      "expected": {
+        "lead": "juniper-brush",
+        "status": "prospective",
+        "claim_history": 2,
+        "root": "bulk-export",
+        "timeline": {
+          "tentative-promise": "unknown"
+        },
+        "inbox_cursor": "position-1"
+      }
+    }
+  ]
+}
