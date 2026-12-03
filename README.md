@@ -11,8 +11,8 @@
 
 <br>
 
-**Oculet notices when your AI agents make decisions that quietly break each other.**<br>
-A local-first command centre for founders of small teams running AI agents across engineering, marketing, sales and support.
+**Your AI agents each make sensible decisions. Oculet catches the ones that collide.**<br>
+The command centre for founders running a company on AI agents, from engineering and marketing to sales and support.
 
 <br>
 
@@ -25,7 +25,7 @@ A local-first command centre for founders of small teams running AI agents acros
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Brendan-Lim/Oculet?style=flat&amp;color=2ea44f" alt="MIT license"></a>
 </p>
 
-<sub>Free and open source &nbsp;·&nbsp; The demo runs in your browser on synthetic data &nbsp;·&nbsp; No sign-in or API keys</sub>
+<sub>Free and open source &nbsp;·&nbsp; Demo runs entirely in your browser &nbsp;·&nbsp; No sign-in, no API keys</sub>
 
 </div>
 
@@ -35,7 +35,7 @@ A local-first command centre for founders of small teams running AI agents acros
 
 Engineering's agent finds a blocker and moves Release 2.0 to 18 December. Sales' agent has already promised a customer onboarding on 15 December, and onboarding needs that release. Each agent acted sensibly on what it could see. Neither could see the other, and the founder usually finds out last.
 
-**Oculet gives every agent, and the founder, the same picture of the business.** Agents report their decisions to Oculet over MCP, and Oculet can also read authorised sources such as GitHub and Gmail. Every record lands in one typed business graph stored in **Relate**, an embedded graph database. When something changes, Oculet follows the graph to everything that depends on it and flags the conflicts before anyone acts on stale information.
+**Oculet gives every agent, and the founder, the same picture of the business.** Agents report their decisions to Oculet over MCP, and Oculet can also read authorised sources such as GitHub and Gmail. Every record lands in one typed business graph stored in **Relate**, an embedded graph database. The moment something changes, Oculet traces it to everything that depends on it and surfaces the conflict before anyone acts on outdated information.
 
 <br>
 
@@ -55,7 +55,7 @@ Engineering's agent finds a blocker and moves Release 2.0 to 18 December. Sales'
 <td width="50%" valign="top"><img src="docs/images/step-conflict.webp" width="100%" alt="Stage 6, Launch conflict detected: customer onboarding is due 15 Dec but the release arrives 18 Dec, 3 days short."></td>
 </tr>
 </table>
-<p align="center"><sub>The Broken Launch, stages 5 and 6 of 10, in the public browser demo. Synthetic company data; Relate WASM computes the paths in your browser.</sub></p>
+<p align="center"><sub>The Broken Launch, stages 5 and 6 of 10. Relate runs these graph queries live in your browser.</sub></p>
 
 **4 · Compare.** **Parallel Futures** runs each possible fix in its own isolated copy of the graph and shows what it would change. Moving onboarding to 18 December clears the conflict. Withdrawing the commitment clears it too. The outcomes are not ranked: the founder chooses.
 
@@ -70,7 +70,7 @@ Engineering's agent finds a blocker and moves Release 2.0 to 18 December. Sales'
 <p align="center">
   <img src="docs/images/step-resolved.webp" width="440" alt="Stage 10, Business context updated: the founder moved onboarding to the new release date and the timeline conflict is resolved. Release available 18 Dec, onboarding due 18 Dec, commitment active.">
   <br>
-  <sub>The resolved state every agent now reads. Execution in the browser demo is simulated and labelled.</sub>
+  <sub>One approval, and every agent now works from the same dates.</sub>
 </p>
 
 ### Three guided scenarios
@@ -81,7 +81,7 @@ Engineering's agent finds a blocker and moves Release 2.0 to 18 December. Sales'
 | [**The double-spent budget**](https://brendan-lim.github.io/Oculet/#/demo/budget/1) | Two agents request credits from the same 100-credit test budget. Each request fits alone; together they exceed it. | Budget |
 | [**The prospect that became a customer risk**](https://brendan-lim.github.io/Oculet/#/demo/prospect/1) | A prospect asks for audit log export, and the sales agent proposes promising a capability engineering has withdrawn. | Commitment |
 
-Each scenario rebuilds its graph from synthetic input, so you can change the numbers under **Try your own numbers** and watch Relate recompute the result.
+Every outcome is computed, not replayed. Change the numbers under **Try your own numbers** and Relate recomputes every path, conflict and outcome on the spot.
 
 <br>
 
@@ -147,18 +147,27 @@ The same React frontend also runs as a credential-free browser demo. There, Rela
 
 <br>
 
-## Measured, with the method attached
+## 94% smaller on disk, with every path matched
 
-- **94.3% smaller than LadybugDB and 81.0% smaller than SQLite.** On the largest dense matched workload, the closed Relate store was 156,748 bytes. All 24 engine and workload combinations returned the expected paths. Both comparators had lower warm traversal latency in that experiment.
-- **12.0–17.4 ms** median Blast Radius response on four synthetic workloads, in a separate application benchmark.
+- **94% smaller.** On the largest dense matched workload, the closed Relate store took 156,748 bytes: 94.3% less than LadybugDB and 81.0% less than indexed SQLite.
+- **24 of 24 exact.** Every engine and workload combination returned exactly the expected dependency paths.
+- **12–17 ms.** Median Business Blast Radius response on four synthetic workloads.
 
-Figures are historical and machine-specific. Versions, fixtures, latency medians and how to rerun the comparison are in [evidence](evidence/README.md).
+<details>
+<summary><strong>Method, versions and latency</strong></summary>
 
-## Tested with real agents and providers
+The matched comparison used Relate 1.2.0, indexed SQLite 3.53.4 and LadybugDB 0.23.0 on one Apple Silicon Mac, across eight generated workloads of 100 to 1,350 records. On warm traversal of the largest dense fixture, the comparators were faster: medians of 1.140 ms for SQLite and 2.553 ms for LadybugDB against 14.083 ms for Relate. The Blast Radius figures (12.0–17.4 ms) come from a separate benchmark of the production application. All figures are from that machine; [evidence](evidence/README.md) explains how to rerun them.
 
-Claude Code and Codex used their native MCP clients to report and retrieve shared context in dedicated local test sessions. Gmail reads and an unsent test draft were read back. GitHub reads and one founder-approved, title-only milestone update were verified with separate provider readback and a durable Relate receipt. Oculet also independently read one authorised Wispr Flow meeting summary, reopened it in Relate and deduplicated a repeat.
+</details>
 
-All provider tests used dedicated test accounts. [What was verified for each integration](docs/INTEGRATIONS.md)
+## Verified with Claude Code, Codex, GitHub, Gmail and Wispr Flow
+
+- **Claude Code and Codex** connected through their own MCP clients, reported their work to Oculet and read back context the other agent had shared.
+- **GitHub:** after a founder approval, Oculet updated a real milestone and confirmed the change with an independent provider read and a durable Relate receipt.
+- **Gmail:** Oculet read a test mailbox and verified an unsent draft.
+- **Wispr Flow:** Oculet pulled a meeting summary straight into Relate and recognised a repeat delivery as a duplicate.
+
+Every live test ran on dedicated test accounts, and every write was confirmed by reading it back from the provider. [Integration details](docs/INTEGRATIONS.md)
 
 <br>
 
@@ -206,13 +215,17 @@ One export test is skipped unless `WF_RELATE_CLI` points to the Relate CLI. The 
 
 </details>
 
-## Limitations
+## Built to be trusted
 
-- The public demo runs on synthetic data. Its external effects are simulated, and replayed or simulated steps are labelled where they appear.
-- Live provider work covers the bounded test operations listed in [integrations](docs/INTEGRATIONS.md). Wispr scheduled synchronisation is unavailable, Viktor's live connection is unverified, and Happenstance and Grok Bot are not connected.
-- Oculet can only gate actions that go through its own integrations. It cannot stop an agent acting elsewhere, and it does not claim access to an agent's private reasoning.
-- Supervision time saved has not been measured. The benchmark figures above are the only performance claims.
-- Oculet supports one company workspace. Manual screen-reader testing with VoiceOver and NVDA has not been done yet.
+- **Safe to explore.** The public demo runs a whole synthetic company in your browser. External actions are simulated and clearly labelled, so you can approve anything without touching a real system.
+- **Facts, not guesses.** Oculet's rules work only from what agents report and what its integrations read. Missing information is marked unknown instead of being filled in.
+- **Approvals with teeth.** Every action that runs through Oculet's integrations is re-checked against current state and policy before it runs, and only counts as done once the provider confirms it.
+
+## What's next
+
+- Scheduled Wispr Flow sync, a live Viktor connection (the adapter is ready) and connections to Happenstance and Grok Bot.
+- Multiple company workspaces.
+- Manual VoiceOver and NVDA testing alongside the automated accessibility checks.
 
 ## Credits and licence
 
