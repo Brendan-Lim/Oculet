@@ -7,7 +7,6 @@ import { Mascot } from "../brand/Mascot";
 import { Glyph, Mark, ProvenanceBadge } from "../lib/glyphs";
 import { href, query } from "../lib/router";
 import { PathChain } from "../lib/viz";
-import { StateNote } from "../lib/ui";
 import { AppShell } from "./AppShell";
 import { BranchStateGraph, SourceGraph } from "./FutureGraphs";
 
@@ -126,36 +125,64 @@ export function FutureCards({ sim, titles, entities, relationships, findings, re
   );
 }
 
+/** The public demo has no founder inbox: Parallel Futures runs inside each guided scenario (stage 7). */
+const GUIDED_FUTURES: [string, string][] = [["Broken launch", "/demo/launch/7"], ["Double-spent budget", "/demo/budget/7"], ["Prospect risk", "/demo/prospect/7"]];
+function GuidedFuturesLinks() {
+  return (
+    <div className="row" style={{ gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+      {GUIDED_FUTURES.map(([label, to]) => <a key={to} className="btn btn--outline btn--sm" href={href(to)}>{label}</a>)}
+    </div>
+  );
+}
+
 export default function ParallelFutures({ path }: { path: string }) {
   const q = query();
-  const { adapter } = useAdapter();
+  const { adapter, caps } = useAdapter();
   const refs = (q.get("p") ?? "").split(",").filter(Boolean).map((s) => { const [id, v] = s.split(":"); return { id, version: Number(v) }; });
   const conflict = q.get("conflict");
   const [sim, setSim] = useState<Result<Simulation> | null>(null);
   const [nonce, setNonce] = useState(0);
+  // A link to another comparison changes only the query, so the page stays mounted: reload on navigation.
+  // (The page's own replaceState below does not fire hashchange.)
+  const [nav, setNav] = useState(0);
+  useEffect(() => {
+    const on = () => setNav((n) => n + 1);
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
   const graph = useResource((a) => a.graph(100));
   const conf = useResource((a) => a.conflicts());
   const inbox = useResource((a) => a.proposals(null));
   const titles = useMemo(() => new Map((inbox.last?.data.proposals ?? []).map((p) => [p.id, p.title])), [inbox.last]);
 
+  const existingSim = q.get("sim");
+  const selected = refs.length > 0 || !!existingSim;
+  const publicDemo = __OCULET_MODE__ === "public";
+
   useEffect(() => {
     let live = true;
     const existing = q.get("sim");
     setSim(null);
-    (existing && nonce === 0 ? adapter.simulation(existing) : adapter.simulate(refs)).then((r) => {
+    if (!refs.length && !existing) return; // nothing selected: there is no comparison to load
+    (existing && (nonce === 0 || !refs.length) ? adapter.simulation(existing) : adapter.simulate(refs)).then((r) => {
       if (!live) return;
       setSim(r);
       if (r.ok && !existing) history.replaceState(null, "", location.href.split("#")[0] + "#" + path + "?" + new URLSearchParams({ ...Object.fromEntries(q), sim: r.data.id }).toString());
     });
     return () => { live = false; };
-  }, [nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [nonce, nav]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const s = sim?.ok ? sim.data : null;
   const expired = (refs.length && inbox.last) ? (inbox.last.data.proposals.filter((p) => refs.some((r) => r.id === p.id)).some((p) => p.state !== "awaiting_review")) : false;
   const stale = s ? s.state !== "evaluated" || (graph.last ? graph.last.data.graph_revision !== s.source_graph_revision : false) : false;
   const finding = conf.last?.data.findings.find((f) => f.id === conflict);
   return (
-    <AppShell path={path} title="Parallel Futures" crumbs={<><a href={href("/app/decisions")}>Decisions</a><span aria-hidden="true">/</span>{finding && <><span>{finding.detector}</span><span aria-hidden="true">/</span></>}<b>Parallel Futures</b></>}>
+    <AppShell path={path} title="Parallel Futures" crumbs={<>
+      {publicDemo ? <span>Workspace</span> : <a href={href("/app/decisions")}>Decisions</a>}
+      <span aria-hidden="true">/</span>
+      {finding && <><span>{finding.detector}</span><span aria-hidden="true">/</span></>}
+      <b>Parallel Futures</b>
+    </>}>
       <div className="page">
         <div className="row" style={{ alignItems: "flex-end", justifyContent: "space-between" }}>
           <div>
@@ -165,8 +192,29 @@ export default function ParallelFutures({ path }: { path: string }) {
           </div>
           <Mascot state="futures" scale={3} label="Oculet, the cyclops, looking across the futures" />
         </div>
-        {!refs.length && !q.get("sim") && <StateNote result={{ ok: false, status: "not_found", reason: "Choose proposals to compare from the Decisions inbox." }} what="Comparison" />}
-        {sim && !sim.ok && (
+        {!selected && caps && (
+          <div className="state-note" role="status"><Glyph name="unknown" size={14} /><div>
+            <b>No comparison selected</b>
+            {publicDemo
+              ? <><p>In the public demo, Parallel Futures runs inside each guided scenario. Open one to compare its outcomes in your browser.</p><GuidedFuturesLinks /></>
+              : <p>Choose the proposals to compare in <a href={href("/app/decisions")}>Decisions</a>.</p>}
+          </div></div>
+        )}
+        {sim && !sim.ok && publicDemo && (
+          <div className="state-note" role="status"><Glyph name="unknown" size={14} /><div>
+            <b>This comparison link opens in the local application</b>
+            <p>Comparisons of founder proposals need the local founder inbox, which the public demo does not have. Each guided scenario runs Parallel Futures in your browser.</p>
+            <GuidedFuturesLinks />
+          </div></div>
+        )}
+        {sim && !sim.ok && !publicDemo && sim.status === "not_found" && (
+          <div className="state-note is-not_found" role="alert"><Glyph name="unknown" size={14} /><div>
+            <b>Comparison not found</b>
+            <p>This link does not match a comparison in this workspace. Open <a href={href("/app/decisions")}>Decisions</a> to run a new comparison.</p>
+            <div className="digest">technical reason: {refusalText(sim.reason).code}</div>
+          </div></div>
+        )}
+        {sim && !sim.ok && !publicDemo && sim.status !== "not_found" && (
           <div className="state-note" role="alert"><Glyph name="stale" size={14} /><div>
             <b>{sim.status === "unavailable" ? "This comparison is no longer available" : "The comparison could not run"}</b>
             <p>{sim.reason.includes("simulation_evicted") ? "This comparison aged out of local retention. Run it again to compare current records."
@@ -175,7 +223,7 @@ export default function ParallelFutures({ path }: { path: string }) {
             {refs.length > 0 && <button type="button" className="btn btn--outline btn--sm" onClick={() => setNonce((n) => n + 1)}>Compare again</button>}
           </div></div>
         )}
-        {!sim && refs.length > 0 && <div className="state-note" role="status"><span className="spinner" aria-hidden="true" />Comparing in isolated stores…</div>}
+        {!sim && selected && <div className="state-note" role="status"><span className="spinner" aria-hidden="true" />Comparing in isolated stores…</div>}
         {s && (stale || expired) && (
           <div className="note" role="alert" style={{ background: "var(--potential-tint)", color: "var(--potential)" }}>
             <Glyph name="stale" /> <b>{stale ? "Stale" : "Expired"}:</b> {stale ? `the business state moved from r${s.source_graph_revision}${graph.last ? ` to r${graph.last.data.graph_revision}` : ""}.` : "an option is no longer waiting for review."} Kept for reference; it can't be approved. <button type="button" className="btn btn--outline btn--sm" onClick={() => setNonce((n) => n + 1)} disabled={!refs.length}>Run a fresh comparison</button>

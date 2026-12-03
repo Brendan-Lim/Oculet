@@ -10,11 +10,47 @@ export interface EdgeRoute {
   points: Point[];
   intersections: number;
   sharedLength: number;
+  /** Where the relationship label sits: the default midpoint above the longest segment, or a clear alternative. */
+  label?: { x: number; y: number; anchor: "start" | "middle" | "end" };
 }
 
 const DIRECTIONS: Record<Side, Point> = { Top: [0, -1], Right: [1, 0], Bottom: [0, 1], Left: [-1, 0] };
 const SIDES = Object.keys(DIRECTIONS) as Side[];
 const CLEARANCE = 10;
+const LABEL = { w: 84, h: 16, lift: 11, gap: 8 };
+
+function overlap(a: Box, b: Box) {
+  return Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+}
+
+/** Keeps the established label position (midpoint of the longest segment, lifted above it) unless it overlaps a card
+ *  or heading; then tries the other segments and, for vertical runs, the side facing away from the cards. */
+function placeLabel(points: Point[], blockers: Box[]): NonNullable<EdgeRoute["label"]> {
+  const lines = segments(points);
+  const lengthOf = ([[x, y], [xx, yy]]: Segment) => Math.abs(xx - x) + Math.abs(yy - y);
+  const longest = lines.reduce((a, b) => (lengthOf(a) >= lengthOf(b) ? a : b));
+  const options: { x: number; y: number; anchor: "start" | "middle" | "end"; rank: number }[] = [];
+  const add = (line: Segment, rank: number) => {
+    const [[x, y], [xx, yy]] = line, mx = (x + xx) / 2, my = (y + yy) / 2;
+    options.push({ x: mx, y: my - LABEL.lift, anchor: "middle", rank });
+    if (x === xx && lengthOf(line) >= LABEL.h * 2) {
+      options.push({ x: mx + LABEL.gap, y: my, anchor: "start", rank: rank + 1 });
+      options.push({ x: mx - LABEL.gap, y: my, anchor: "end", rank: rank + 1 });
+    }
+  };
+  add(longest, 0);
+  lines.filter((line) => line !== longest && lengthOf(line) >= LABEL.w / 2).forEach((line) => add(line, 2));
+  const boxOf = (o: (typeof options)[number]): Box => ({
+    x: o.anchor === "middle" ? o.x - LABEL.w / 2 : o.anchor === "start" ? o.x : o.x - LABEL.w,
+    y: o.y - LABEL.h / 2, w: LABEL.w, h: LABEL.h });
+  let best = options[0], bestCost = Infinity;
+  for (const o of options) {
+    const box = boxOf(o);
+    const cost = blockers.reduce((sum, b) => sum + overlap(box, b), 0) * 100 + o.rank;
+    if (cost < bestCost) { best = o; bestCost = cost; }
+  }
+  return { x: best.x, y: best.y, anchor: best.anchor };
+}
 
 function port(box: Box, side: Side, offset: number): Point {
   const [x, y] = DIRECTIONS[side];
@@ -60,12 +96,18 @@ function corridors(values: number[], center: number) {
   return [...new Set([center, ...nearest, ordered[0], ordered.at(-1)!])];
 }
 
-export function routeEdges(nodes: ReadonlyMap<string, NodeBox>, relationships: Relationship[]) {
+/** Extra geometry the router should respect: boxes to keep clear of (such as group headings) and the outlines of
+ *  containers whose outer edges offer additional lanes. Both are optional and only add candidates or costs. */
+export interface RouteContext { obstacles?: Box[]; outlines?: Box[] }
+
+export function routeEdges(nodes: ReadonlyMap<string, NodeBox>, relationships: Relationship[], context: RouteContext = {}) {
   const routes = new Map<string, EdgeRoute>();
   const used = new Map<string, [number, number][]>();
   const boxes = [...nodes.values()];
-  const xs = boxes.flatMap((b) => [b.x - CLEARANCE, b.x + b.w + CLEARANCE]);
-  const ys = boxes.flatMap((b) => [b.y - CLEARANCE, b.y + b.h + CLEARANCE]);
+  const extra = context.obstacles ?? [];
+  const outlines = context.outlines ?? [];
+  const xs = [...boxes, ...outlines].flatMap((b) => [b.x - CLEARANCE, b.x + b.w + CLEARANCE]);
+  const ys = [...boxes, ...outlines].flatMap((b) => [b.y - CLEARANCE, b.y + b.h + CLEARANCE]);
   const byId = [...relationships].sort((a, b) => a.id.localeCompare(b.id));
   const atNode = new Map<string, string[]>();
   for (const r of byId) for (const id of [r.subject_id, r.object_id]) {
@@ -82,7 +124,7 @@ export function routeEdges(nodes: ReadonlyMap<string, NodeBox>, relationships: R
     const a = nodes.get(r.subject_id), b = nodes.get(r.object_id);
     if (!a || !b || a === b) continue;
     const sourceOffset = offsetFor(a, r.id), targetOffset = offsetFor(b, r.id);
-    const obstacles = boxes.filter((box) => box !== a && box !== b);
+    const obstacles: Box[] = [...boxes.filter((box) => box !== a && box !== b), ...extra];
     const xLanes = corridors(xs, (a.x + a.w / 2 + b.x + b.w / 2) / 2);
     const yLanes = corridors(ys, (a.y + a.h / 2 + b.y + b.h / 2) / 2);
     let best: EdgeRoute | undefined;
@@ -125,6 +167,7 @@ export function routeEdges(nodes: ReadonlyMap<string, NodeBox>, relationships: R
       }
     }
     if (!best) continue;
+    best.label = placeLabel(best.points, [...boxes, ...extra]);
     for (const [[x, y], [xx, yy]] of segments(best.points)) {
       const key = x === xx ? `x:${x}` : `y:${y}`;
       const ranges = used.get(key) ?? [];
@@ -136,13 +179,11 @@ export function routeEdges(nodes: ReadonlyMap<string, NodeBox>, relationships: R
   return routes;
 }
 
-export function svgRoute(route: EdgeRoute): [string, number, number] {
+/** SVG path plus the label position: x, y (already lifted clear of the line) and text anchor. */
+export function svgRoute(route: EdgeRoute): [string, number, number, "start" | "middle" | "end"] {
   const [first, ...rest] = route.points;
   let path = `M${first.join(" ")}`;
   for (const point of rest) path += ` L${point.join(" ")}`;
-  const longest = segments(route.points).reduce((a, b) => {
-    const length = ([[x, y], [xx, yy]]: Segment) => Math.abs(xx - x) + Math.abs(yy - y);
-    return length(a) >= length(b) ? a : b;
-  });
-  return [path, (longest[0][0] + longest[1][0]) / 2, (longest[0][1] + longest[1][1]) / 2];
+  const label = route.label ?? placeLabel(route.points, []);
+  return [path, label.x, label.y, label.anchor];
 }

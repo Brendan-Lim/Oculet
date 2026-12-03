@@ -13,7 +13,7 @@ import {
 import "@xyflow/react/dist/base.css";
 import type { Entity, GraphProjection, Relationship } from "../adapter/contract";
 import { DEPT_LABEL, drawnEdges, titleOf, type Dept } from "./model";
-import { CARD, boundsOf, type Layout, type NodeBox } from "./layout";
+import { CARD, boundsOf, type Box, type Layout, type NodeBox } from "./layout";
 import { routeEdges, svgRoute, type EdgeRoute } from "./routing";
 import { relationshipWords } from "./path";
 import { ariaForEntity, keyFact, type NodeMark } from "./present";
@@ -116,16 +116,28 @@ const SummaryNode = memo(function SummaryNode({ data }: NodeProps<Node<SummaryDa
 });
 
 /* ───────── edges ───────── */
+/** Approximate bounds of each department heading, so edges are routed around the label text. Mirrors the heading
+ *  CSS: 12px mono with .08em tracking, top-right in islands (right 22px, top 20px) and top-left in tracks (left 20px,
+ *  top 18px). Widths include headroom for level-of-detail scaling. */
+function headingBoxes(layout: Layout): Box[] {
+  const tracks = layout.strategy === "tracks";
+  return layout.groups.map((g) => {
+    const text = DEPT_LABEL[g.dept].length * 8.2 + (tracks ? 0 : 8 + String(g.count).length * 7.5);
+    const w = text * 1.25 + 12;
+    return { x: tracks ? g.x + 14 : g.x + g.w - 22 - w + 6, y: g.y + (tracks ? 12 : 14), w, h: 26 };
+  });
+}
+
 type RelData = { route?: EdgeRoute; rel?: Relationship; cls: string; label: string; showLabel: boolean; count?: number; play?: number; runs?: number; reduced: boolean };
 function RelEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, data }: EdgeProps<Edge<RelData>>) {
   const d = data!;
   if (![sourceX, sourceY, targetX, targetY].every(Number.isFinite)) return null;
-  const [path, lx, ly] = d.route ? svgRoute(d.route)
-    : getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
+  const [path, lx, ly, anchor] = d.route ? svgRoute(d.route)
+    : (() => { const [p, x, y] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition }); return [p, x, y - 11, "middle"] as const; })();
   return (
     <>
       <BaseEdge id={id} path={path} markerEnd={markerEnd} className={d.cls} />
-      {d.showLabel && <text className="ge-lbl is-on" x={lx} y={ly - 11} textAnchor="middle" dominantBaseline="middle">{d.label}</text>}
+      {d.showLabel && <text className="ge-lbl is-on" x={lx} y={ly} textAnchor={anchor} dominantBaseline="middle">{d.label}</text>}
       {d.play ? (!d.reduced && (
         <circle key={"t" + d.play} r={6} className={"ge-trav" + (d.cls.includes("is-conflict") ? " is-conflict" : "")}>
           {/* impact travels against the stored direction: from the changed prerequisite back to the dependent */}
@@ -164,7 +176,8 @@ function Canvas(props: GraphCanvasProps) {
   const belowFloor = zoom * TITLE_PX < FLOOR_PX - 0.01;
   const keepTrackRecords = layout.strategy === "tracks" && layout.nodes.size <= 8;
   const summaries = view === "overview" && !showAll && belowFloor && !keepTrackRecords;
-  const routes = useMemo(() => summaries ? null : routeEdges(layout.nodes, edges0), [layout, edges0, summaries]);
+  const routes = useMemo(() => summaries ? null
+    : routeEdges(layout.nodes, edges0, { obstacles: headingBoxes(layout), outlines: layout.groups }), [layout, edges0, summaries]);
   const lod = !summaries && belowFloor && (zoom >= LOD_MIN_ZOOM || keepTrackRecords);
   const ikLod = Math.max(1, 12.6 / (12.5 * zoom));
   const ikSum = Math.max(1, 12.6 / (13 * zoom));

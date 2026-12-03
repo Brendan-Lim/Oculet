@@ -1,9 +1,9 @@
 <a href="https://brendan-lim.github.io/Oculet/">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/images/hero-mobile-dark.webp" />
-    <source media="(max-width: 600px)" srcset="docs/images/hero-mobile-light.webp" />
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp" />
-    <img src="docs/images/hero-light.webp" width="100%" alt="Oculet. Many agents. One watchful eye. A pixel-art cyclops stands beside a blue business graph where a release moving from 9 to 14 December reaches a customer onboarding commitment marked as a CF-01 timeline conflict. Illustration with synthetic records." />
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/images/hero-mobile-dark.webp?v=2" />
+    <source media="(max-width: 600px)" srcset="docs/images/hero-mobile-light.webp?v=2" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp?v=2" />
+    <img src="docs/images/hero-light.webp?v=2" width="100%" alt="Oculet. Many agents. One watchful eye. A pixel-art cyclops stands beside a blue business graph where a release moving from 9 to 14 December reaches a customer onboarding commitment marked as a CF-01 timeline conflict. Example-week illustration with synthetic records." />
   </picture>
 </a>
 
