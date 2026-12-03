@@ -1,0 +1,1 @@
+const n={existingCustomer:"Existing customer",existingCustomerLower:"existing customer",pilotProspect:"Pilot prospect",onboarding:"Customer onboarding",onboardingShort:"Onboarding",onboardingLower:"customer onboarding"},i=r=>r.replace(/\{\{(\w+)\}\}/g,(t,o)=>o in n?n[o]:t);export{n as N,i as w};
