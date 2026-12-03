@@ -2,6 +2,8 @@
 
 **Many agents. One watchful eye.**
 
+[Try the browser demo](https://brendan-lim.github.io/Oculet/)
+
 Engineering delays a release, but Sales still promises onboarding on the original date. Both agents can be acting reasonably with the information they have. Oculet gives founders of small teams a shared view of the business decisions, commitments and dependencies that each agent sees only in part.
 
 - **Business Blast Radius** follows typed paths in Relate from a changed record to the affected commitments. The graph inspector shows the source and direction of each relationship.
