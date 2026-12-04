@@ -143,6 +143,8 @@ Native mode uses embedded Relate 1.2.0 and a local Python service that serialise
 
 The same React frontend also runs as a credential-free browser demo. There, Relate WASM executes the queries and branch computations on synthetic input, and external effects are simulated and labelled. The browser never contacts a provider.
 
+**Relate mode: directory.** The local app keeps its live graph as a Relate directory store (`sample-a/store/graph/`); Parallel Futures and the browser demo use in-memory Relate, and `evidence/sample.rl` is a single-file snapshot for read-only inspection.
+
 [Architecture](docs/ARCHITECTURE.md) · [Integrations](docs/INTEGRATIONS.md) · [Evidence and methods](evidence/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 <br>
