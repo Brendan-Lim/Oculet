@@ -16,7 +16,7 @@ The command centre for founders running a company on AI agents, from engineering
 
 <br>
 
-[**Try the browser demo**](https://brendan-lim.github.io/Oculet/) &nbsp;·&nbsp; [**See it work**](#from-one-changed-date-to-an-approved-fix) &nbsp;·&nbsp; [**How it works**](#how-it-works) &nbsp;·&nbsp; [**Run it locally**](#run-it-locally)
+[**Try the browser demo**](https://brendan-lim.github.io/Oculet/) &nbsp;·&nbsp; [**Watch the 2-minute video**](https://youtu.be/oBgP78gfL10) &nbsp;·&nbsp; [**See it work**](#from-one-changed-date-to-an-approved-fix) &nbsp;·&nbsp; [**How it works**](#how-it-works) &nbsp;·&nbsp; [**Run it locally**](#run-it-locally)
 
 <p>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python 3.12"></a>
