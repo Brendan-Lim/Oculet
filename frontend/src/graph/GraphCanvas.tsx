@@ -7,7 +7,7 @@
 // every record in place and switch to titles-only semantic zoom, counter-scaled to ≥ 12.5 px rendered.
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
-  ReactFlow, ReactFlowProvider, useReactFlow, useStore, Handle, Position, BaseEdge, getBezierPath, MarkerType,
+  ReactFlow, ReactFlowProvider, useReactFlow, useStore, Handle, Position, BaseEdge, getBezierPath,
   type Node, type Edge, type NodeProps, type EdgeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/base.css";
@@ -148,6 +148,22 @@ function RelEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targe
   );
 }
 
+/** Fixed-size arrowheads (user-space units), so a thicker highlighted line never gets an oversized head.
+ *  The tip sits exactly on the path end, which is the card's outer edge. */
+const ARROWS: [string, string][] = [["conflict", "var(--conflict)"], ["ink", "var(--ink)"], ["edge", "var(--edge)"], ["strong", "var(--edge-strong)"]];
+function ArrowDefs() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
+      <defs>
+        {ARROWS.map(([k, c]) => (
+          <marker key={k} id={"oc-arrow-" + k} viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+            <path d="M0.6 1.2 L10 5 L0.6 8.8 L2.6 5 Z" style={{ fill: c }} />
+          </marker>))}
+      </defs>
+    </svg>
+  );
+}
+
 const nodeTypes = { record: RecordNode, group: GroupNode, summary: SummaryNode };
 const edgeTypes = { rel: RelEdge };
 
@@ -260,7 +276,7 @@ function Canvas(props: GraphCanvasProps) {
       const quality = r.quality === "inferred" ? " ge--inferred" : r.verification === "agent_claim" ? " ge--claim" : "";
       const play = highlight.impact?.edgeIds.has(r.id) ? highlight.impact.play : 0;
       return { id: r.id, source: r.subject_id, target: r.object_id, sourceHandle: "s" + s, targetHandle: "t" + t, type: "rel", focusable: false, hidden: !!hidden,
-        markerEnd: { type: MarkerType.ArrowClosed, color: conflict ? "var(--conflict)" : hot ? "var(--ink)" : dim ? "var(--edge)" : "var(--edge-strong)", width: 18, height: 18 },
+        markerEnd: conflict ? "oc-arrow-conflict" : hot ? "oc-arrow-ink" : dim ? "oc-arrow-edge" : "oc-arrow-strong",
         data: { route, rel: r, cls: "ge" + quality + (hot ? " is-hot" : "") + (conflict ? " is-conflict" : "") + (dim ? " is-dim" : ""),
           label: relationshipWords(r.kind), showLabel: !!(hot || conflict), play, runs: highlight.impact?.runs ?? 2, reduced } satisfies RelData };
     });
@@ -412,6 +428,7 @@ function Canvas(props: GraphCanvasProps) {
     <div ref={wrap} className={`oc-flow gv${lod ? " is-lod" : ""}${summaries ? " is-summaries" : ""}${highlight.reached?.size ? " is-impact" : ""} ${props.className ?? ""}`}
       style={{ "--ik": lod ? ikLod : 1 } as CSSProperties} onKeyDownCapture={onKey} data-zoom={zoom.toFixed(3)} data-title-px={renderedPx}
       data-mode={summaries ? "summaries" : lod ? "titles-only" : "records"} role="application" aria-roledescription="business graph" aria-label={props.label}>
+      <ArrowDefs />
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.15} maxZoom={2.2}
         nodesConnectable={false} nodesDraggable={false} nodesFocusable={false} edgesFocusable={false} elementsSelectable={false}
         disableKeyboardA11y zoomOnDoubleClick={false} onlyRenderVisibleElements={layout.nodes.size > 60}
